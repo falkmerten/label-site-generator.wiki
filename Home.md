@@ -25,6 +25,7 @@ Generates a complete static website for a Bandcamp music label. Scrapes artist a
 - [[Workflow]] — Day-to-day usage, new releases, re-scraping
 - [[Enrichment Pipeline]] — Soundcharts mode, legacy mode, single-artist enrichment
 - [[Content Directory]] — Bios, photos, videos, stores, tour dates, news, pages
+- [[Utility Scripts]] — Label copy export, SEO check, newsletter migration
 - [[CSV Import]] — Bandcamp digital catalog import
 - [[Deployment]] — S3 + CloudFront setup
 - [[Templates and Modules]] — Nunjucks templates, source modules
