@@ -40,7 +40,6 @@ All label-specific settings live in `.env` (gitignored, never committed).
 
 | Variable | Description |
 |---|---|
-| `LABEL_BANDCAMP_URL` | Label Bandcamp URL |
 | `LABEL_SPOTIFY_URL` | Spotify profile URL |
 | `LABEL_SOUNDCLOUD_URL` | SoundCloud URL |
 | `LABEL_YOUTUBE_URL` | YouTube channel URL |
@@ -55,7 +54,7 @@ All label-specific settings live in `.env` (gitignored, never committed).
 |---|---|
 | `NEWSLETTER_PROVIDER` | `sendy`, `listmonk`, or `keila` (defaults to `sendy` if `NEWSLETTER_ACTION_URL` is set) |
 | `NEWSLETTER_ACTION_URL` | Newsletter installation URL (without `/subscribe`) |
-| `NEWSLETTER_API_KEY` | Sendy API key |
+| `NEWSLETTER_API_TOKEN` | Sendy API key |
 | `NEWSLETTER_LIST_ID` | Mailing list ID |
 | `NEWSLETTER_DOUBLE_OPTIN` | `true` for GDPR double opt-in |
 | `NEWSLETTER_AUTO_CAMPAIGN` | `true` to auto-create campaign drafts from new news articles |
