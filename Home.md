@@ -15,6 +15,7 @@ Generates a complete static website for a Bandcamp music label. Scrapes artist a
 - Content overrides: artist bios, photos, gallery images, album artwork, videos, reviews
 - Upcoming releases with "Coming Soon" badges
 - News section from Markdown/Word files with RSS feed and auto newsletter campaigns
+- Newsletter integration with Sendy, Listmonk, and Keila (signup forms, campaign drafts, subscriber import)
 - Dynamic static pages from `content/pages/`
 - Responsive design with dark theme
 
@@ -27,6 +28,7 @@ Generates a complete static website for a Bandcamp music label. Scrapes artist a
 - [[Content Directory]] — Bios, photos, videos, stores, tour dates, news, pages
 - [[Utility Scripts]] — Label copy export, SEO check, newsletter migration
 - [[CSV Import]] — Bandcamp digital catalog import
+- [[Subscriber Import]] — Import subscribers from CSV into Sendy, Listmonk, or Keila
 - [[Deployment]] — S3 + CloudFront setup
 - [[Templates and Modules]] — Nunjucks templates, source modules
 - [[FAQ]] — Common questions and troubleshooting

@@ -33,7 +33,8 @@ HTML templates live in `templates/` and use [Nunjucks](https://mozilla.github.io
 | `src/enricher.js` | Orchestrates the full enrichment pipeline |
 | `src/cleanup.js` | Reports orphaned content and data quality audit |
 | `src/news.js` | Loads news articles from markdown files |
-| `src/newsletterCampaign.js` | Auto-creates newsletter campaign drafts |
+| `src/newsletterCampaign.js` | Auto-creates newsletter campaign drafts (Sendy/Listmonk/Keila) |
+| `src/subscriberImport.js` | Subscriber CSV import: parsing, deduplication, provider dispatch, name normalization |
 | `src/upcoming.js` | Loads upcoming releases from private Bandcamp links |
 | `src/content.js` | Loads content overrides and discovers dynamic pages |
 | `src/merger.js` | Merges scraped data with content overrides |

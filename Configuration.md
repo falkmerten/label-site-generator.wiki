@@ -53,7 +53,7 @@ All label-specific settings live in `.env` (gitignored, never committed).
 
 | Variable | Description |
 |---|---|
-| `NEWSLETTER_PROVIDER` | `sendy` or `listmonk` (defaults to `sendy` if `NEWSLETTER_ACTION_URL` is set) |
+| `NEWSLETTER_PROVIDER` | `sendy`, `listmonk`, or `keila` (defaults to `sendy` if `NEWSLETTER_ACTION_URL` is set) |
 | `NEWSLETTER_ACTION_URL` | Newsletter installation URL (without `/subscribe`) |
 | `NEWSLETTER_API_KEY` | Sendy API key |
 | `NEWSLETTER_LIST_ID` | Mailing list ID |
@@ -64,7 +64,9 @@ All label-specific settings live in `.env` (gitignored, never committed).
 | `NEWSLETTER_REPLY_TO` | Campaign reply-to email |
 | `NEWSLETTER_BRAND_ID` | Sendy brand ID (default: `1`) |
 | `NEWSLETTER_API_USER` | Listmonk API username |
-| `NEWSLETTER_API_TOKEN` | Listmonk API token |
+| `NEWSLETTER_API_TOKEN` | Listmonk API token / Keila Bearer token |
+| `NEWSLETTER_KEILA_FORM_ID` | Keila form ID for signup (e.g. `nfrm_xxxxx`) |
+| `NEWSLETTER_KEILA_SENDER_ID` | Keila sender identity for campaigns (e.g. `nms_xxxxx`) |
 
 ## Physical Stores
 
