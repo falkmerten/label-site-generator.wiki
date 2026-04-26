@@ -51,7 +51,7 @@ A: See [[Deployment]] for the full setup guide.
 ## Newsletter
 
 **Q: Which newsletter providers are supported?**
-A: Sendy and Listmonk. Keila support is planned ([GitHub Issue](https://github.com/falkmerten/label-site-generator/issues/1)).
+A: Sendy, Listmonk, and Keila. Set `NEWSLETTER_PROVIDER` to `sendy`, `listmonk`, or `keila` in `.env`.
 
 **Q: Does the auto-campaign feature send emails automatically?**
 A: No. It creates campaign drafts only. You review and send manually.
