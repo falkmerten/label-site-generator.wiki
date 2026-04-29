@@ -118,4 +118,3 @@ When both are set, Ghost is the exclusive news source. Local `content/news/` fil
 | `AWS_S3_BUCKET` | S3 bucket name for `--deploy` |
 | `AWS_S3_REGION` | S3 bucket region |
 | `AWS_CLOUDFRONT_DISTRIBUTION_ID` | CloudFront distribution ID for cache invalidation |
-| `GA_MEASUREMENT_ID` | Google Analytics 4 measurement ID |

@@ -141,18 +141,6 @@ Quota: 10,000 units/day. Each search costs 100 units = 100 searches/day.
 
 ---
 
-## Google Analytics 4 (optional)
-
-1. Go to [analytics.google.com](https://analytics.google.com)
-2. Create a property for your site
-3. Get the **Measurement ID** (starts with `G-`)
-4. Add to `.env`:
-   ```
-   GA_MEASUREMENT_ID=G-XXXXXXXXXX
-   ```
-
----
-
 ## Ghost CMS (optional — headless news)
 
 Used to source news articles from a self-hosted Ghost CMS instead of local markdown files.
