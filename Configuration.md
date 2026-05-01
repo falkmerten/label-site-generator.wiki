@@ -1,120 +1,188 @@
 # Configuration
 
-All site-specific settings live in `.env` (gitignored, never committed).
+In v5, site configuration lives in `content/config.json` (generated on first run).
+The `.env` file is only for API credentials and deployment secrets.
 
-## Site Identity
+## config.json Structure
+
+```json
+{
+  "site": {
+    "name": "Your Label",
+    "url": "https://your-site.com/",
+    "mode": "label",
+    "theme": "standard",
+    "template": null
+  },
+  "source": {
+    "primary": "bandcamp",
+    "url": "https://your-label.bandcamp.com/",
+    "accountType": "label",
+    "detection": "api_member_bands",
+    "confidence": "high"
+  },
+  "artists": {
+    "artist-slug": {
+      "name": "Artist Name",
+      "enabled": true,
+      "source": "bandcamp",
+      "exclude": false,
+      "excludeAlbums": [],
+      "bandcampUrl": "https://artist.bandcamp.com/",
+      "links": {
+        "spotify": null,
+        "soundcharts": null,
+        "bandcamp": "https://artist.bandcamp.com/",
+        "youtube": null,
+        "instagram": null,
+        "facebook": null,
+        "website": null
+      }
+    }
+  },
+  "compilations": {
+    "various-artists": {
+      "album-slug": "https://open.spotify.com/album/XXXXX"
+    }
+  },
+  "stores": ["bandcamp"],
+  "newsletter": {
+    "provider": null,
+    "actionUrl": null,
+    "formId": null,
+    "listId": null
+  }
+}
+```
+
+## site
+
+| Field | Description |
+|-------|-------------|
+| `name` | Display name (header, titles, footer) — auto-detected from Bandcamp page title |
+| `url` | Full site URL for canonical URLs, sitemap, OG tags |
+| `mode` | `label` (multi-artist roster) or `artist` (single band) — auto-detected |
+| `theme` | `standard` (light), `dark`, or `bandcamp` (auto-colors) |
+| `template` | Custom template name (for artist-specific designs) |
+
+## source
+
+Written once during first run. Documents how the site was detected:
+
+| Field | Values | Description |
+|-------|--------|-------------|
+| `primary` | `bandcamp`, `spotify`, `archive` | Primary data source |
+| `url` | URL | Source URL used for scraping |
+| `accountType` | `label`, `artist` | Detected Bandcamp account type |
+| `detection` | `api_member_bands`, `html_artists_page`, `html_regrouping` | Detection method |
+| `confidence` | `high`, `medium`, `low` | Detection confidence |
+
+## artists
+
+Each artist is keyed by slug. Fields:
+
+| Field | Description |
+|-------|-------------|
+| `name` | Display name |
+| `enabled` | `false` to hide from website (e.g. connected accounts) |
+| `source` | `bandcamp` or `extra` (manually added) |
+| `exclude` | `true` to completely exclude |
+| `excludeAlbums` | Array of album slugs to hide |
+| `bandcampUrl` | Artist's Bandcamp page (used for scraping) |
+| `relationship` | `member_band` or `connected_account` |
+| `links` | Social/streaming links (Spotify URLs auto-filled during enrichment) |
+
+## compilations
+
+Object keyed by compilation artist slug. Values are album-slug → Spotify URL mappings:
+
+```json
+"compilations": {
+  "various-artists": {
+    "compilation-album": "https://open.spotify.com/album/XXXXX"
+  }
+}
+```
+
+Compilation albums are not auto-matched via Spotify search (too error-prone). Add Spotify URLs manually by copying the link from the Spotify app.
+
+## stores
+
+Controls which purchase/store links appear on album pages:
+
+```json
+"stores": ["bandcamp", "discogs"]
+```
+
+- `"bandcamp"` — Bandcamp purchase link (always available)
+- `"discogs"` — Discogs Marketplace sell links (requires `DISCOGS_TOKEN`)
+- Custom: `{ "id": "store-id", "label": "Store Name", "url": "https://..." }`
+
+Default: `["bandcamp"]`. Discogs enrichment only runs if "discogs" is in this array.
+
+## newsletter
+
+| Field | Description |
+|-------|-------------|
+| `provider` | `sendy`, `listmonk`, or `keila` |
+| `actionUrl` | Newsletter installation URL |
+| `formId` | Keila form ID |
+| `listId` | Mailing list ID |
+
+---
+
+## .env (Secrets Only)
+
+The `.env` file contains only API credentials and deployment secrets:
+
+```env
+# Required
+BANDCAMP_URL=https://your-label.bandcamp.com/
+
+# Optional: Bandcamp API
+BANDCAMP_CLIENT_ID=
+BANDCAMP_CLIENT_SECRET=
+
+# Optional: Spotify
+SPOTIFY_CLIENT_ID=
+SPOTIFY_CLIENT_SECRET=
+
+# Optional: Soundcharts
+SOUNDCHARTS_APP_ID=
+SOUNDCHARTS_API_KEY=
+
+# Optional: Discogs
+DISCOGS_TOKEN=
+
+# Optional: Tidal
+TIDAL_CLIENT_ID=
+TIDAL_CLIENT_SECRET=
+
+# Optional: YouTube
+YOUTUBE_API_KEY=
+
+# Optional: Deployment
+AWS_S3_BUCKET=
+AWS_S3_REGION=
+AWS_CLOUDFRONT_DISTRIBUTION_ID=
+
+# Optional: Ghost CMS
+GHOST_URL=
+GHOST_CONTENT_API_KEY=
+
+# Optional: Newsletter
+NEWSLETTER_API_TOKEN=
+NEWSLETTER_AUTO_CAMPAIGN=true
+```
+
+## Theme Overrides (env)
+
+These env vars override auto-detected Bandcamp colors:
 
 | Variable | Description |
-|---|---|
-| `SITE_NAME` | Display name shown in header, titles, footer |
-| `BANDCAMP_URL` | Your Bandcamp page URL (label or artist/band — auto-detected) |
-| `SITE_URL` | Full site URL with trailing slash — used for canonical URLs, sitemap, OG tags |
-| `SITE_EMAIL` | Contact email |
-| `SITE_ADDRESS` | Postal address for Imprint |
-| `SITE_VAT_ID` | VAT ID for Imprint |
-| `SITE_TAGLINE` | Optional tagline shown below site name |
-| `LABEL_ALIASES` | Alternative label names for enrichment matching (comma-separated) |
+|----------|-------------|
+| `THEME_COLOR_BACKGROUND` | Override background color (hex) |
+| `THEME_COLOR_TEXT` | Override text color (hex) |
+| `THEME_COLOR_LINK` | Override link/accent color (hex) |
 
-Legacy `LABEL_NAME`, `LABEL_EMAIL`, `LABEL_ADDRESS`, `LABEL_VAT_ID` still work as fallbacks. `BANDCAMP_LABEL_URL` is now `BANDCAMP_URL` (unified — auto-detects label vs. artist account).
-
-## Theme & Mode
-
-| Variable | Description |
-|---|---|
-| `SITE_THEME` | CSS theme: `standard` (light, default), `dark`, or `bandcamp` (auto-colors from Bandcamp page) |
-| `SITE_MODE` | Site mode: `label` (multi-artist roster, default) or `artist` (single band website) |
-| `THEME_COLOR_BACKGROUND` | Override theme background color (hex, e.g. `#1a1a2e`) |
-| `THEME_COLOR_TEXT` | Override theme text color (hex) |
-| `THEME_COLOR_LINK` | Override theme link/accent color (hex) |
-
-The `bandcamp` theme uses `standard.css` as a base and appends CSS custom property overrides derived from your Bandcamp page colors. Manual `THEME_COLOR_*` env vars take precedence over auto-detected colors.
-
-A custom `content/global/style.css` always takes absolute precedence over the theme system — it replaces the generated CSS entirely.
-
-## Label Identity
-
-| Variable | Description |
-|---|---|
-| `EXTRA_ARTIST_URLS` | Comma-separated extra Bandcamp artist URLs not on the label account |
-| `HOMEPAGE_LABELS` | Comma-separated label names — filter which releases appear on homepage |
-| `OTHER_LABEL_CONTENT` | Set to `true` to show content from other labels in the roster |
-
-## Bandcamp API (optional)
-
-| Variable | Description |
-|---|---|
-| `BANDCAMP_CLIENT_ID` | Bandcamp API client ID (Settings → API Access) |
-| `BANDCAMP_CLIENT_SECRET` | Bandcamp API client secret |
-
-API access is only available to Bandcamp label accounts. Without credentials the generator falls back to HTML scraping.
-
-## Enrichment APIs
-
-| Variable | Description |
-|---|---|
-| `SOUNDCHARTS_APP_ID` | Soundcharts API app ID |
-| `SOUNDCHARTS_API_KEY` | Soundcharts API key (free tier: 1,000 credits/month) |
-| `SPOTIFY_CLIENT_ID` | Spotify app client ID |
-| `SPOTIFY_CLIENT_SECRET` | Spotify app client secret |
-| `DISCOGS_TOKEN` | Discogs personal access token |
-| `TIDAL_CLIENT_ID` | Tidal API client ID |
-| `TIDAL_CLIENT_SECRET` | Tidal API client secret |
-| `MUSICFETCH_RAPIDAPI_KEY` | MusicFetch API key via RapidAPI |
-| `YOUTUBE_API_KEY` | YouTube Data API v3 key |
-
-## Social Links (footer)
-
-| Variable | Description |
-|---|---|
-| `LABEL_SPOTIFY_URL` | Spotify profile URL |
-| `LABEL_SOUNDCLOUD_URL` | SoundCloud URL |
-| `LABEL_YOUTUBE_URL` | YouTube channel URL |
-| `LABEL_INSTAGRAM_URL` | Instagram profile URL |
-| `LABEL_FACEBOOK_URL` | Facebook page URL |
-| `LABEL_TIKTOK_URL` | TikTok profile URL |
-| `LABEL_TWITTER_URL` | X / Twitter profile URL |
-
-## Newsletter
-
-| Variable | Description |
-|---|---|
-| `NEWSLETTER_PROVIDER` | `sendy`, `listmonk`, or `keila` (defaults to `sendy` if `NEWSLETTER_ACTION_URL` is set) |
-| `NEWSLETTER_ACTION_URL` | Newsletter installation URL (without `/subscribe`) |
-| `NEWSLETTER_API_TOKEN` | Sendy API key / Listmonk API token / Keila Bearer token |
-| `NEWSLETTER_LIST_ID` | Mailing list ID |
-| `NEWSLETTER_DOUBLE_OPTIN` | `true` for GDPR double opt-in |
-| `NEWSLETTER_AUTO_CAMPAIGN` | `true` to auto-create campaign drafts from new news articles |
-| `NEWSLETTER_FROM_NAME` | Campaign sender name (defaults to `SITE_NAME`) |
-| `NEWSLETTER_FROM_EMAIL` | Campaign sender email (defaults to `SITE_EMAIL`) |
-| `NEWSLETTER_REPLY_TO` | Campaign reply-to email |
-| `NEWSLETTER_BRAND_ID` | Sendy brand ID (default: `1`) |
-| `NEWSLETTER_API_USER` | Listmonk API username |
-| `NEWSLETTER_KEILA_FORM_ID` | Keila form ID for signup (e.g. `nfrm_xxxxx`) |
-| `NEWSLETTER_KEILA_SENDER_ID` | Keila sender identity for campaigns (e.g. `nms_xxxxx`) |
-
-## Ghost CMS (optional)
-
-| Variable | Description |
-|---|---|
-| `GHOST_URL` | Ghost instance URL (no trailing slash) |
-| `GHOST_CONTENT_API_KEY` | Content API key from Ghost Admin (26-character hex string) |
-
-When both are set, Ghost is the exclusive news source. Local `content/news/` files are used as fallback only.
-
-## Physical Stores
-
-| Variable | Description |
-|---|---|
-| `PHYSICAL_STORES` | Comma-separated store IDs in display order (default: `bandcamp,discogs`) |
-| `ELASTICSTAGE_LABEL_URL` | ElasticStage label page URL |
-| `STORE_{ID}_URL` | Custom store search URL template (`{artist}` and `{album}` placeholders) |
-| `STORE_{ID}_LABEL` | Custom store display label |
-| `STORE_{ID}_ICON` | Custom store Font Awesome icon class |
-
-## Deployment
-
-| Variable | Description |
-|---|---|
-| `AWS_S3_BUCKET` | S3 bucket name for `--deploy` |
-| `AWS_S3_REGION` | S3 bucket region |
-| `AWS_CLOUDFRONT_DISTRIBUTION_ID` | CloudFront distribution ID for cache invalidation |
+A custom `content/global/style.css` takes absolute precedence over the theme system.

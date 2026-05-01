@@ -1,26 +1,28 @@
 # Label Site Generator
 
-Generates a complete static website for a Bandcamp music label or artist. Scrapes artist and album data from Bandcamp, enriches it with streaming links and physical release data from multiple APIs, merges it with local content, and renders a branded HTML site.
+Generates a complete static website for a Bandcamp music label or artist. One env var, one command — the generator detects your setup, scrapes data, enriches with streaming links, and renders a branded HTML site.
 
 **Live example:** [aenaos-records.com](https://aenaos-records.com)
 **Project page:** [lsg.aenaos-records.com](https://lsg.aenaos-records.com)
 
 ## Features
 
-- **Two site modes**: label (multi-artist roster) and artist (single band website)
+- **One-command onboarding**: `BANDCAMP_URL` + `node generate.js` — interactive setup, auto-detection, config generation
+- **Three site scenarios**: Label with label account, label with artist account (regrouping), single band
+- **Auto-detection**: Account type, site mode, connected accounts — with override option
 - **Built-in theme system**: standard (light), dark, and bandcamp (auto-colors from your Bandcamp page)
-- Fetches the label roster via the Bandcamp API (falls back to HTML scraping)
-- Caches all scraped data — subsequent runs skip Bandcamp entirely
+- **Unified config**: `content/config.json` as single source of truth (replaces multiple legacy files)
 - Soundcharts enrichment — all streaming links, social media, events in ~2 API calls per album
-- Legacy enrichment fallback via Spotify, iTunes, Deezer, Tidal, MusicFetch
-- Physical release data via Discogs API — formats, catalog number, label, sell links
+- Lightweight Spotify enrichment — streaming links only, no metadata overhead
+- Physical release data via Discogs API — gated on stores config, only when needed
+- Bandcamp CSV import for reliable UPC/ISRC data (matched by album ID)
 - Content overrides: artist bios, photos, gallery images, album artwork, videos, reviews
 - Upcoming releases with "Coming Soon" badges (three-tier: announce, preview, full)
 - News section from Markdown/Word files or Ghost CMS, with RSS feed and auto newsletter campaigns
 - Newsletter integration with Sendy, Listmonk, and Keila (signup forms, campaign drafts)
 - Bandsintown fan engagement (events, follow, email signup)
 - Dynamic static pages from `content/pages/`
-- Custom CSS override or full theme customization
+- Custom CSS override or full theme customization via `content/global/`
 
 ## Wiki Contents
 

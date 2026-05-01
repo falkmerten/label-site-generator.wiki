@@ -5,59 +5,98 @@
 - Node.js 18+
 - npm (comes with Node.js)
 
-### Required
-
-- **Bandcamp label account** with API access — go to your Bandcamp label settings → API Access to obtain `CLIENT_ID` and `CLIENT_SECRET`. Without API credentials the generator falls back to HTML scraping, which is less reliable.
-
-### Recommended (Enrichment)
-
-- **Soundcharts API** — all streaming links, social media, events in ~2 API calls per album. Free tier: 1,000 credits/month. [developers.soundcharts.com](https://developers.soundcharts.com)
-- **Spotify API** — album catalog matching, UPC extraction. Required for legacy mode. [developer.spotify.com](https://developer.spotify.com/dashboard)
-- **Discogs API** — physical release formats, label names, sell links. [discogs.com/settings/developers](https://www.discogs.com/settings/developers)
-
-### Optional
-
-- **Tidal API** — Tidal streaming links
-- **YouTube Data API** — auto-sync YouTube videos (`--sync-youtube`)
-- **MusicFetch API** — additional streaming links via RapidAPI
-- **AWS S3 + CloudFront** — static site hosting with CDN
-- **Sendy / Listmonk** — self-hosted newsletter integration
-
-## Setup
+## Quickstart
 
 ```bash
-git clone <your-repo-url>
-cd <repo>
+git clone https://github.com/falkmerten/label-site-generator.git
+cd label-site-generator
 npm install
-cp .env.example .env
 ```
 
-Edit `.env` with your label's details (see [[Configuration]]).
+Create a `.env` file with one line:
 
-Place brand images in `assets/`:
-- `assets/logo-round.png` — round logo on the homepage hero
-- `assets/banner.jpg` — wide banner image for the homepage
+```env
+BANDCAMP_URL=https://your-label.bandcamp.com/
+```
 
-Both files are gitignored (label-specific).
-
-## First Run
+Run the generator:
 
 ```bash
-# Scrape everything and generate the site
 node generate.js
 ```
 
-The generated site is in `dist/`. Open `dist/index.html` to preview.
+That's it. The generator will:
 
-## Set Up Artist Config
+1. Detect your account type (label or single account)
+2. Ask about a Bandcamp CSV export (optional, for UPC/ISRC data)
+3. Prompt for extra artist URLs (if applicable)
+4. Let you choose a theme
+5. Scrape all artists and albums
+6. Generate `content/config.json` (your site configuration)
+7. Render the website to `dist/`
 
-```bash
-# Auto-generate content/artists.json with Spotify artist URLs
-node generate.js --init-artists
+Open `dist/index.html` to preview your site.
+
+## Optional: Bandcamp API Credentials
+
+If you have a Bandcamp label account, add API credentials for better detection:
+
+```env
+BANDCAMP_URL=https://your-label.bandcamp.com/
+BANDCAMP_CLIENT_ID=your_client_id
+BANDCAMP_CLIENT_SECRET=your_client_secret
 ```
 
-Review `content/artists.json` and fix any `null` entries manually. Then enrich:
+Go to Bandcamp label settings → API Access to obtain these. Without them, the generator falls back to HTML scraping (works fine, but may miss connected accounts).
+
+## Optional: Bandcamp CSV Export
+
+For reliable UPC/ISRC data without API calls:
+
+1. Go to `https://your-label.bandcamp.com/tools#catalog`
+2. Download the Digital Catalog Report CSV
+3. Place it in `private/imports/`
+
+The generator auto-detects `*_digital.csv` files and matches them by Bandcamp album ID.
+
+## Adding Streaming Links
+
+After the first run, add Spotify credentials to `.env`:
+
+```env
+SPOTIFY_CLIENT_ID=your_client_id
+SPOTIFY_CLIENT_SECRET=your_client_secret
+```
+
+Then run:
 
 ```bash
 node generate.js --enrich
 ```
+
+This adds Spotify, Apple Music, and Deezer links to your albums. For full metadata (UPC, ISRC, all platforms), configure Soundcharts — see [[API Setup]].
+
+## Non-Interactive Mode
+
+For CI/CD or scripting, skip all prompts:
+
+```bash
+node generate.js --yes
+```
+
+## Migrating from v4
+
+If you have an existing v4 setup with `artists.json`, `extra-artists.txt`, etc.:
+
+```bash
+node generate.js --migrate
+```
+
+This converts your v4 configuration to a single `content/config.json`.
+
+## Next Steps
+
+- [[Configuration]] — Edit `config.json` to customize your site
+- [[Enrichment Pipeline]] — Add streaming links and metadata
+- [[Content Directory]] — Add bios, photos, videos, news
+- [[Deployment]] — Deploy to S3 + CloudFront
