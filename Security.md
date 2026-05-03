@@ -4,11 +4,10 @@
 
 | Version | Supported          |
 |---------|--------------------|
-| 4.11.x  | ✅ Active support (current) |
-| 4.10.x  | ⚠️ Security fixes only |
+| 5.0.x   | ✅ Active support (current) |
+| 4.x     | ⚠️ Security fixes only |
 | 3.x     | ❌ No longer supported |
 | 2.x     | ❌ No longer supported |
-| 1.x     | ❌ No longer supported |
 
 ## Reporting a Vulnerability
 

@@ -6,18 +6,16 @@ Drop files into `content/` to provide artist bios, photos, and static pages. Thi
 
 ```
 content/
-  artists.json               # Spotify artist URL map
-  compilations.json          # Spotify album IDs for Various Artists compilations
+  config.json                # Site configuration (auto-generated, source of truth)
+  global/                    # Site-wide assets (logo, banner, custom CSS, favicons)
   upcoming.json              # Private Bandcamp links for unreleased albums
-  youtube.json               # YouTube channel URLs per artist
-  stores.json                # Extra search-based physical stores
+  redirects.json             # URL redirects (old → new)
   news/                      # News articles
   pages/                     # Static pages (about, imprint, contact, etc.)
   {artist-slug}/
     bio.md                   # Artist biography (Markdown)
     bio.docx                 # Artist biography (Word, auto-converted)
     photo.jpg                # Main artist photo
-    links.json               # Manual link overrides
     tourdates.json           # Manual tour dates
     images/                  # Gallery photos (lightbox on artist page)
     {album-slug}/
@@ -26,6 +24,8 @@ content/
       stores.json            # Custom store links or { "hidePhysical": true }
       reviews.md             # Press quotes
 ```
+
+Note: In v5, `artists.json`, `compilations.json`, `youtube.json`, and `stores.json` are replaced by `config.json`. Use `--migrate` to convert.
 
 ## Album Videos
 
@@ -105,13 +105,17 @@ Create `content/{artist-slug}/links.json`:
 
 ## Compilations
 
-`content/compilations.json`:
+Compilations are configured in `config.json` under the `compilations` key:
 
 ```json
-{
-  "compilation-slug": { "spotifyUrl": "https://open.spotify.com/album/...", "upc": "4260345610661" }
+"compilations": {
+  "various-artists": {
+    "album-slug": "https://open.spotify.com/album/..."
+  }
 }
 ```
+
+Copy the Spotify album link from the Spotify app and paste it as the value.
 
 ## News Articles
 

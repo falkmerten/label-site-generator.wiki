@@ -6,13 +6,9 @@
 node generate.js
 ```
 
-## Set Up Artist Config
+The generator auto-detects your setup, asks a few questions (theme, extra artists), scrapes Bandcamp, generates `content/config.json`, and builds the site.
 
-```bash
-node generate.js --init-artists
-```
-
-Review `content/artists.json` and fix any `null` entries manually.
+Use `--yes` to skip prompts (non-interactive mode).
 
 ## Enrich Streaming Links
 
@@ -20,7 +16,7 @@ Review `content/artists.json` and fix any `null` entries manually.
 node generate.js --enrich
 ```
 
-The enricher is incremental — only fetches what's missing. Safe to re-run.
+Adds Spotify, Apple Music, Deezer links. Incremental — only fetches what's missing. Safe to re-run.
 
 ## Re-scrape a Single Artist
 
@@ -36,25 +32,9 @@ Preserves all existing enrichment data. Bandcamp description, credits, and track
 node generate.js --scrape --enrich --artist "Artist Name"
 ```
 
-## Scaffold Content Folders
-
-```bash
-node generate.js --init-content
-```
-
-Creates `content/{artist-slug}/` folders with README.txt instructions.
-
-## Content Cleanup
-
-```bash
-node generate.js --cleanup
-```
-
-Reports orphaned content folders and data quality issues. Dry-run only.
-
 ## New Release Workflow
 
-When a new album is released on Bandcamp and/or streaming platforms:
+When a new album is released on Bandcamp:
 
 ```bash
 # 1. Re-scrape and enrich
@@ -63,16 +43,25 @@ node generate.js --scrape --enrich --artist "Artist Name"
 # 2. (Optional) Sync YouTube videos
 node generate.js --sync-youtube --artist "Artist Name"
 
-# 3. Regenerate and deploy
+# 3. Deploy
 node generate.js --deploy
 ```
 
-## Typical Ongoing Workflow
+## Deploy
 
 ```bash
-node generate.js --scrape --enrich --artist "Artist Name"
 node generate.js --deploy
 ```
+
+Generates the site, syncs to S3, invalidates CloudFront.
+
+## Migrate from v4
+
+```bash
+node generate.js --migrate
+```
+
+Converts legacy config files (`artists.json`, `extra-artists.txt`, `youtube.json`, `compilations.json`) into a single `content/config.json`.
 
 ## CLI Flags
 
@@ -83,8 +72,8 @@ node generate.js --deploy
 | `--force` | Re-enrich already-enriched albums (with `--enrich`) |
 | `--artist "Name"` | Filter to one artist |
 | `--deploy` | Generate + sync to S3 + CloudFront invalidation |
-| `--init-artists` | Auto-generate `content/artists.json` |
-| `--init-content` | Scaffold content folders |
+| `--migrate` | Convert v4 config to v5 format |
 | `--sync-youtube` | Sync YouTube videos |
-| `--cleanup` | Report orphaned content and data quality issues |
+| `--cleanup` | Report data quality issues |
 | `--rollback` | Restore the latest cache backup |
+| `--yes` | Skip all interactive prompts |

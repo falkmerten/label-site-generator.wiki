@@ -1,11 +1,13 @@
 # CSV Import (Bandcamp Digital Export)
 
-Import metadata from a Bandcamp digital catalog CSV export to fill gaps in your cache.
+Import metadata from a Bandcamp digital catalog CSV export to fill UPC and ISRC gaps.
 
 ## Setup
 
-1. In your Bandcamp label backend, go to **Tools → Digital Catalog Report → Export**
-2. Place the downloaded CSV file in the `import/` directory
+1. In your Bandcamp backend, go to **Tools → Digital Catalog Report → Export**
+2. Place the downloaded CSV file in `private/imports/`
+
+The generator auto-detects `*_digital.csv` files during first run and prompts you.
 
 ## Modes
 
