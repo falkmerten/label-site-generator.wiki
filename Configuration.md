@@ -64,6 +64,29 @@ The `.env` file is only for API credentials and deployment secrets.
 | `mode` | `label` (multi-artist roster) or `artist` (single band) — auto-detected |
 | `theme` | `standard` (light), `dark`, or `bandcamp` (auto-colors) |
 | `template` | Custom template name (for artist-specific designs) |
+| `labelFilter` | Array of label names shown on homepage/releases page |
+| `labelAliases` | Array of alternative label names for enrichment matching |
+| `social` | Object with footer social links (see below) |
+
+### site.social
+
+Social links shown as icons in the site footer:
+
+```json
+"social": {
+  "bandcamp": "https://your-label.bandcamp.com/",
+  "spotify": "https://open.spotify.com/user/...",
+  "soundcloud": "https://soundcloud.com/...",
+  "youtube": "https://www.youtube.com/...",
+  "instagram": "https://www.instagram.com/...",
+  "facebook": "https://www.facebook.com/...",
+  "discogs": "https://www.discogs.com/seller/...",
+  "tiktok": null,
+  "twitter": null
+}
+```
+
+Set to `null` or omit to hide a link.
 
 ## source
 
