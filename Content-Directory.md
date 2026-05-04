@@ -131,7 +131,43 @@ image: welcome.jpg
 
 ## Static Pages
 
-Any `.md` or `.docx` in `content/pages/` becomes a page with a footer link. Built-in: `about.md` (homepage section), `imprint.md`, `contact.md`.
+Any `.md` or `.docx` in `content/pages/` becomes a page at `/{slug}/`. By default, pages appear as footer links.
+
+### Menu Placement
+
+To put a page in the **main navigation** (top menu), add frontmatter:
+
+```markdown
+---
+title: About
+menu: main
+---
+
+Your content here...
+```
+
+| Frontmatter | Placement |
+|-------------|-----------|
+| `menu: main` | Top navigation bar |
+| `menu: footer` | Footer links (default) |
+| No frontmatter | Footer links |
+
+For `.docx` files (which can't have frontmatter), configure menu placement in `config.json`:
+
+```json
+"pages": {
+  "about": { "menu": "main" },
+  "imprint": { "menu": "footer" }
+}
+```
+
+The `config.json` setting takes precedence over frontmatter.
+
+### Built-in Pages
+
+- `about.md` — rendered as the "About" section on the homepage AND as a standalone page
+- `imprint.md` — legal imprint (footer)
+- `contact.md` — contact page (footer)
 
 ## Word Document Support
 
