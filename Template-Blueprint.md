@@ -12,7 +12,7 @@ Since v4.11.0, the generator includes a built-in theme system with three themes:
 | `dark` | Dark background with gold accents |
 | `bandcamp` | Auto-derived colors from your Bandcamp page |
 
-Set the theme via `SITE_THEME` in `.env`. The `bandcamp` theme uses `standard.css` as a base and appends CSS custom property overrides from your Bandcamp page colors.
+Set the theme via `site.theme` in `content/config.json`. The `bandcamp` theme uses `standard.css` as a base and appends CSS custom property overrides from your Bandcamp page colors.
 
 ## Custom CSS Override
 
@@ -81,13 +81,13 @@ These are available in every template:
 
 | Variable | Type | Source |
 |---|---|---|
-| `labelName` | string | `SITE_NAME` or `LABEL_NAME` |
-| `siteUrl` | string | `SITE_URL` (with trailing slash) |
+| `labelName` | string | `config.json site.name` |
+| `siteUrl` | string | `config.json site.url` (with trailing slash) |
 | `labelEmail` | string | `SITE_EMAIL` |
 | `labelAddress` | string | `SITE_ADDRESS` |
 | `labelVatId` | string | `SITE_VAT_ID` |
 | `siteTagline` | string | `SITE_TAGLINE` |
-| `labelBandcampUrl` | string | `BANDCAMP_URL` |
+| `labelBandcampUrl` | string | `config.json source.url` |
 | `currentYear` | number | Current year |
 
 ### Content Flags
@@ -98,7 +98,7 @@ These are available in every template:
 | `hasLogo` | boolean | `assets/logo-round.png` exists |
 | `hasNews` | boolean | News articles available |
 | `hasEvents` | boolean | Upcoming events available |
-| `showOtherLabels` | boolean | `OTHER_LABEL_CONTENT=true` |
+| `showOtherLabels` | boolean | `config.json site.showOtherLabels` |
 
 ### Data Collections
 
@@ -155,7 +155,7 @@ artist.albums         # Array of album objects
 artist.events         # Array of event objects
 artist.streamingLinks # { spotify, appleMusic, bandcamp, ... }
 artist.bandLinks      # Array of { name, url }
-artist.eventLinks     # { bandsintown, songkick }
+artist.eventLinks     # { bandsintown }
 ```
 
 ## Album Object
@@ -237,7 +237,7 @@ All themes use CSS custom properties. Override these in `content/global/style.cs
 }
 ```
 
-When `SITE_THEME=bandcamp`, Bandcamp page colors override `--page`, `--text`, `--link`, etc. automatically. Manual `THEME_COLOR_*` env vars take precedence over auto-detected colors.
+When `site.theme` is set to `bandcamp` in config.json, Bandcamp page colors override `--page`, `--text`, `--link`, etc. automatically. Manual `THEME_COLOR_*` env vars take precedence over auto-detected colors.
 
 ## Tips
 

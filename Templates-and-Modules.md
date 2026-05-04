@@ -60,7 +60,7 @@ The renderer resolves templates from the active mode directory first, then falls
 | `dark.css` | Dark theme (dark background, gold accents) |
 | `bandcamp.css` | Base CSS for bandcamp theme (colors overridden at runtime from Bandcamp page) |
 
-Theme selection via `SITE_THEME` env var. The `bandcamp` theme uses `standard.css` as base and appends CSS custom property overrides derived from your Bandcamp page colors.
+Theme selection via `site.theme` in `config.json`. The `bandcamp` theme uses `standard.css` as base and appends CSS custom property overrides derived from your Bandcamp page colors.
 
 ## Source Modules
 

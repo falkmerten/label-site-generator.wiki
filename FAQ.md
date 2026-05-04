@@ -35,7 +35,7 @@ A: Yes. Drop `.docx` files anywhere the system expects `.md`. They're auto-conve
 A: The enricher uses title matching which can produce false positives for generic titles. You can manually set correct links in the cache, or use `--force` to re-enrich after fixing the source data.
 
 **Q: Why are some albums showing "Bandcamp only" with no streaming links?**
-A: Albums without a Spotify URL and without a UPC are classified as Bandcamp-only and skip the gap-fill pipeline. If the album is on Spotify, make sure `content/artists.json` has the correct Spotify artist URL.
+A: Albums without a Spotify URL and without a UPC are classified as Bandcamp-only and skip the gap-fill pipeline. If the album is on Spotify, make sure `config.json` has the correct Spotify artist URL under `artists[slug].links.spotify`.
 
 **Q: How do I re-enrich a single artist?**
 A: `node generate.js --enrich --artist "Artist Name"`. Add `--force` to re-enrich already-processed albums.
@@ -51,7 +51,7 @@ A: See [[Deployment]] for the full setup guide.
 ## Newsletter
 
 **Q: Which newsletter providers are supported?**
-A: Sendy, Listmonk, and Keila. Set `NEWSLETTER_PROVIDER` to `sendy`, `listmonk`, or `keila` in `.env`.
+A: Sendy, Listmonk, and Keila. Set `newsletter.provider` in `config.json` to `sendy`, `listmonk`, or `keila`. Keila is recommended for new setups.
 
 **Q: Does the auto-campaign feature send emails automatically?**
 A: No. It creates campaign drafts only. You review and send manually.

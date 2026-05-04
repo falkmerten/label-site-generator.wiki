@@ -108,7 +108,7 @@ Each artist is keyed by slug. Fields:
 |-------|-------------|
 | `name` | Display name |
 | `enabled` | `false` to hide from website (e.g. connected accounts) |
-| `source` | `bandcamp` or `extra` (manually added) |
+| `source` | `bandcamp`, `spotify`, or `archive` |
 | `exclude` | `true` to completely exclude |
 | `excludeAlbums` | Array of album slugs to hide |
 | `bandcampUrl` | Artist's Bandcamp page (used for scraping) |
@@ -159,7 +159,7 @@ Default: `["bandcamp"]`. Discogs enrichment only runs if "discogs" is in this ar
 The `.env` file contains only API credentials and deployment secrets:
 
 ```env
-# Required
+# Required for first run (generates config.json, then no longer needed)
 BANDCAMP_URL=https://your-label.bandcamp.com/
 
 # Optional: Bandcamp API

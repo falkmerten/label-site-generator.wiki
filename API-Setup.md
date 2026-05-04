@@ -4,9 +4,9 @@ This guide covers how to obtain credentials for each external service used by th
 
 ---
 
-## Bandcamp (required)
+## Bandcamp (primary source for most labels)
 
-Used to fetch your label's artist roster and album data.
+Used to fetch your label's artist roster and album data. Required for first run if using Bandcamp as your primary source.
 
 1. Log in to your Bandcamp label account
 2. Go to **Settings → API Access**
@@ -56,6 +56,8 @@ Replaces Spotify/iTunes/Deezer/Tidal as the primary enrichment source. Provides 
    ```
 
 Budget: ~434 API calls for an initial full run (18 artists, 181 albums). Incremental runs only process new/changed albums.
+
+Quota resets 30 days after your billing cycle started (not on the 1st of the month).
 
 ---
 
@@ -236,9 +238,9 @@ For auto-campaign drafts, also add `NEWSLETTER_API_USER` and `NEWSLETTER_API_TOK
 
 ---
 
-## Keila (optional — newsletter)
+## Keila (recommended — newsletter)
 
-Open-source newsletter tool (AGPL-3.0).
+Open-source newsletter tool (AGPL-3.0). Recommended for new setups.
 
 1. Install Keila ([keila.io](https://www.keila.io)) or use the hosted version
 2. Create a **project** and a **form**

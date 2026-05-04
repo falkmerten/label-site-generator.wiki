@@ -99,7 +99,7 @@ Create `content/{artist-slug}/links.json`:
 
 ```json
 {
-  "artist-slug": ["https://bandcamp.com/private/YSK5VZ0O"]
+  "artist-slug": ["https://bandcamp.com/private/XXXXXXXXXX"]
 }
 ```
 
