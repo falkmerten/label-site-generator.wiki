@@ -31,7 +31,6 @@ The `.env` file is only for API credentials and deployment secrets.
       "bandcampUrl": "https://artist.bandcamp.com/",
       "links": {
         "spotify": null,
-        "soundcharts": null,
         "bandcamp": "https://artist.bandcamp.com/",
         "youtube": null,
         "instagram": null,
@@ -170,7 +169,10 @@ BANDCAMP_CLIENT_SECRET=
 SPOTIFY_CLIENT_ID=
 SPOTIFY_CLIENT_SECRET=
 
-# Optional: Soundcharts
+# Optional: Last.fm (recommended free enrichment)
+LASTFM_API_KEY=
+
+# Optional: Soundcharts (Pro only — requires paid subscription)
 SOUNDCHARTS_APP_ID=
 SOUNDCHARTS_API_KEY=
 

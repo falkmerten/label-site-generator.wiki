@@ -24,7 +24,7 @@ Note: API access is only available to Bandcamp label accounts, not individual ar
 
 ## Spotify (recommended)
 
-Used for album catalog matching (title-based matching of Bandcamp albums to Spotify releases), UPC extraction, and title normalization. In Soundcharts mode, Spotify builds the album list and Soundcharts fills the metadata. In legacy mode, Spotify is the primary enrichment source.
+Used for album catalog matching (title-based matching of Bandcamp albums to Spotify releases), UPC extraction, and title normalization. Spotify builds the album list and provides streaming links. Combined with Last.fm for bios and tags, this covers most enrichment needs.
 
 1. Go to [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard)
 2. Log in with your Spotify account
@@ -42,12 +42,31 @@ Rate limits: Development Mode apps have a rolling 30-second window. The generato
 
 ---
 
-## Soundcharts (recommended)
+## Last.fm (recommended — free)
+
+Provides artist bios, listener/play count stats, genre tags, and similar artist recommendations. Free, unlimited API access with no credit limits.
+
+1. Go to [last.fm/api/account/create](https://www.last.fm/api/account/create)
+2. Log in with your Last.fm account (or create one)
+3. Fill in the application form (any name, e.g. "Label Site Generator")
+4. Copy your **API Key** from the confirmation page
+5. Add to `.env`:
+   ```
+   LASTFM_API_KEY=your_api_key
+   ```
+
+No rate limit concerns for typical label usage. Last.fm allows up to 5 requests/second.
+
+---
+
+## Soundcharts (Pro only — paid subscription required)
 
 Replaces Spotify/iTunes/Deezer/Tidal as the primary enrichment source. Provides all streaming links, social media links, album metadata (UPC, label, distributor, copyright), and upcoming events in fewer API calls.
 
+> **⚠️ Not available in the free/GPL version (label-site-generator).** Soundcharts requires a paid subscription for ongoing use. The free version uses Spotify + Discogs + Last.fm instead. See [lsg-pro](https://github.com/Aenaos-Records/lsg-pro) for the Pro version with Soundcharts support.
+
 1. Go to [developers.soundcharts.com](https://developers.soundcharts.com)
-2. Create an account (free tier: 1,000 credits/month, no credit card required)
+2. Sign up for a paid plan (one-time trial: 1,000 credits total, no reset — not sufficient for ongoing use)
 3. Copy your **App ID** and **API Key** from the dashboard
 4. Add to `.env`:
    ```
@@ -56,8 +75,6 @@ Replaces Spotify/iTunes/Deezer/Tidal as the primary enrichment source. Provides 
    ```
 
 Budget: ~434 API calls for an initial full run (18 artists, 181 albums). Incremental runs only process new/changed albums.
-
-Quota resets 30 days after your billing cycle started (not on the 1st of the month).
 
 ---
 
