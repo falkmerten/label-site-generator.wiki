@@ -1,8 +1,19 @@
 # Enrichment Pipeline
 
-Run `node generate.js --enrich`. The pipeline mode depends on which credentials are configured.
+Run `node generate.js --enrich`. The pipeline uses Spotify + Last.fm + Discogs as the default enrichment stack.
 
-## Soundcharts Mode (recommended)
+## Default Mode (Spotify + Last.fm + Discogs)
+
+1. **Spotify** — fetches all releases, matches to Bandcamp albums, extracts streaming links (Apple Music, Deezer via UPC lookup)
+2. **Last.fm** — artist bios, listener stats, genre tags, similar artists (free, unlimited)
+3. **Gap-fill** — iTunes, Deezer, Tidal, MusicFetch called for links not yet resolved
+4. **Discogs** — physical formats, sell links, per-label URLs (only if "discogs" in stores config)
+
+Budget: ~3-5 Spotify calls per artist + 1 Last.fm call per artist. Discogs: 1-3 calls per album with physical releases.
+
+## Soundcharts Mode (Pro only — paid subscription)
+
+> **Not available in the free/GPL version.** Requires a paid Soundcharts subscription. The one-time trial of 1,000 credits does not reset.
 
 When `SOUNDCHARTS_APP_ID` and `SOUNDCHARTS_API_KEY` are set:
 
@@ -11,19 +22,6 @@ When `SOUNDCHARTS_APP_ID` and `SOUNDCHARTS_API_KEY` are set:
 3. **Soundcharts** — resolves artist by Spotify ID, fetches all streaming links, social media, metadata, and events (~2 API calls per album)
 4. **Gap-fill** — iTunes, Deezer, Tidal, MusicFetch called only for links Soundcharts didn't return
 5. **Discogs** — physical formats, sell links, per-label URLs
-
-Budget: ~62 Spotify + ~434 Soundcharts calls for 18 artists / 206 albums (initial run). Incremental runs only process new/changed albums.
-
-## Legacy Mode (fallback)
-
-When Soundcharts credentials are absent:
-
-1. **Spotify** — fetches all releases, matches to Bandcamp albums, extracts UPCs
-2. **iTunes/Apple Music** — UPC lookup, title search fallback
-3. **Deezer** — UPC lookup, title search fallback
-4. **Tidal** — UPC lookup (requires credentials)
-5. **Discogs** — UPC lookup, artist+title search, physical formats, sell links
-6. **MusicFetch** — optional, fills Amazon Music and other gaps
 
 ## Single-Artist Enrichment
 

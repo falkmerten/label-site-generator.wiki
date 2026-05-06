@@ -7,13 +7,12 @@ A: Recommended but not required. Without API credentials the generator falls bac
 
 **Q: How much does it cost to run?**
 A: The generator itself is free (GPL-3.0). API costs depend on your setup:
-- Soundcharts: free tier has 1,000 credits/month (enough for ~2 full enrichment runs of a 20-artist label)
-- Spotify, Discogs, iTunes, Deezer: free
+- Spotify, Last.fm, Discogs, iTunes, Deezer: free
 - Tidal: free developer account
 - Hosting: S3 + CloudFront costs a few cents/month for a typical label site
 
-**Q: Can I use this without Soundcharts?**
-A: Yes. The legacy enrichment mode uses Spotify + iTunes + Deezer + Tidal + Discogs directly. Soundcharts is recommended because it consolidates everything into fewer API calls.
+**Q: What about Soundcharts?**
+A: Soundcharts is only available in the Pro version (lsg-pro) and requires a paid subscription. The free version uses Spotify + Last.fm + Discogs instead, which covers streaming links, artist bios, tags, listener stats, and physical release data at zero cost.
 
 ## Content
 

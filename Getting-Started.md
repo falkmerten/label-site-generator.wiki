@@ -74,7 +74,7 @@ Then run:
 node generate.js --enrich
 ```
 
-This adds Spotify, Apple Music, and Deezer links to your albums. For full metadata (UPC, ISRC, all platforms), configure Soundcharts — see [[API Setup]].
+This adds Spotify, Apple Music, and Deezer links to your albums. For artist bios, tags, and listener stats, add `LASTFM_API_KEY` — see [[API Setup]].
 
 ## Non-Interactive Mode
 

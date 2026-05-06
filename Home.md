@@ -12,7 +12,7 @@ Generates a complete static website for a Bandcamp music label or artist. One en
 - **Auto-detection**: Account type, site mode, connected accounts — with override option
 - **Built-in theme system**: standard (light), dark, and bandcamp (auto-colors from your Bandcamp page)
 - **Unified config**: `content/config.json` as single source of truth (replaces multiple legacy files)
-- Soundcharts enrichment — all streaming links, social media, events in ~2 API calls per album
+- Last.fm enrichment — artist bios, listener stats, genre tags, similar artists (free, unlimited)
 - Lightweight Spotify enrichment — streaming links only, no metadata overhead
 - Physical release data via Discogs API — gated on stores config, only when needed
 - Bandcamp CSV import for reliable UPC/ISRC data (matched by album ID)
@@ -29,7 +29,7 @@ Generates a complete static website for a Bandcamp music label or artist. One en
 - [[Getting Started]] — Requirements, setup, first run
 - [[Configuration]] — All `.env` variables explained
 - [[Workflow]] — Day-to-day usage, new releases, re-scraping
-- [[Enrichment Pipeline]] — Soundcharts mode, legacy mode, single-artist enrichment
+- [[Enrichment Pipeline]] — Default mode (Spotify + Last.fm + Discogs), Soundcharts mode (Pro only)
 - [[Content Directory]] — Bios, photos, videos, stores, tour dates, news, pages
 - [[Utility Scripts]] — Label copy export, SEO check, newsletter migration
 - [[CSV Import]] — Bandcamp digital catalog import

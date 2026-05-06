@@ -70,8 +70,8 @@ Theme selection via `site.theme` in `config.json`. The `bandcamp` theme uses `st
 | `src/scraper.js` | Orchestrates Bandcamp scraping for the full roster |
 | `src/bandcamp.js` | Bandcamp HTML scraper |
 | `src/bandcampApi.js` | Bandcamp OAuth2 API client |
-| `src/enricher.js` | Enrichment pipeline orchestrator (Soundcharts or legacy mode) |
-| `src/soundcharts.js` | Soundcharts API: streaming links, social, events, metadata |
+| `src/enricher.js` | Enrichment pipeline orchestrator (Spotify/Last.fm/Discogs, or Soundcharts in Pro) |
+| `src/soundcharts.js` | Soundcharts API (Pro only — requires paid subscription) |
 | `src/spotify.js` | Spotify Web API: album matching, UPC extraction |
 | `src/discogs.js` | Discogs API: physical formats, labels, sell links |
 | `src/itunes.js` | iTunes/Apple Music API (gap-fill) |
