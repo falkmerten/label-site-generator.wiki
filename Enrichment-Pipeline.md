@@ -1,27 +1,21 @@
 # Enrichment Pipeline
 
-Run `node generate.js --enrich`. The pipeline uses Spotify + Last.fm + Discogs as the default enrichment stack.
+Run `node generate.js --enrich`. The pipeline uses Spotify + Songlink + Last.fm + Discogs as the default enrichment stack.
 
-## Default Mode (Spotify + Last.fm + Discogs)
+## Pipeline Order
 
-1. **Spotify** — fetches all releases, matches to Bandcamp albums, extracts streaming links (Apple Music, Deezer via UPC lookup)
-2. **Last.fm** — artist bios, listener stats, genre tags, similar artists (free, unlimited)
-3. **Gap-fill** — iTunes, Deezer, Tidal, MusicFetch called for links not yet resolved
-4. **Discogs** — physical formats, sell links, per-label URLs (only if "discogs" in stores config)
+1. **Spotify** — fetches all releases, matches to Bandcamp albums, extracts streaming links
+2. **Songlink / Odesli** (automatic, no key) — resolves Spotify URLs to YouTube Music, Amazon Music, SoundCloud, Pandora, Napster
+3. **YouTube Music** (automatic, no key) — search fallback for albums not found via Songlink
+4. **Last.fm** — artist bios, listener stats, genre tags, similar artists (free, unlimited)
+5. **Gap-fill** — iTunes, Deezer, Tidal, MusicFetch called for links not yet resolved
+6. **Discogs** — physical formats, sell links, per-label URLs (only if "discogs" in stores config)
 
-Budget: ~3-5 Spotify calls per artist + 1 Last.fm call per artist. Discogs: 1-3 calls per album with physical releases.
+Budget: ~3-5 Spotify calls per artist + 1 Last.fm call per artist. Songlink: 10 req/min (~18 min for 183 albums on first run). Discogs: 1-3 calls per album with physical releases.
 
-## Soundcharts Mode (Pro only — paid subscription)
+## No-Key Enrichment
 
-> **Not available in the free/GPL version.** Requires a paid Soundcharts subscription. The one-time trial of 1,000 credits does not reset.
-
-When `SOUNDCHARTS_APP_ID` and `SOUNDCHARTS_API_KEY` are set:
-
-1. **Spotify** — builds the album catalog by matching Spotify releases to Bandcamp albums by title
-2. **Bandcamp verification** — for Spotify-only albums, constructs Bandcamp URLs and verifies they exist
-3. **Soundcharts** — resolves artist by Spotify ID, fetches all streaming links, social media, metadata, and events (~2 API calls per album)
-4. **Gap-fill** — iTunes, Deezer, Tidal, MusicFetch called only for links Soundcharts didn't return
-5. **Discogs** — physical formats, sell links, per-label URLs
+Songlink/Odesli and YouTube Music search require no API credentials. They run automatically during `--enrich` for any album that has a Spotify URL. This means even with just a Spotify API key, you get links for YouTube Music, Amazon Music, SoundCloud, Pandora, and Napster for free.
 
 ## Single-Artist Enrichment
 
@@ -36,7 +30,17 @@ node generate.js --scrape --enrich --artist "Artist Name"   # re-scrape + enrich
 Albums not found on external services are marked to avoid repeated API calls:
 
 - `discogsChecked: true` — album searched on Discogs, not found
-- `enrichmentChecked: { appleMusic: true, deezer: true, ... }` — per-platform skip
+- `enrichmentChecked: { appleMusic: true, deezer: true, songlink: true, ... }` — per-platform skip
 - Bandcamp-only albums (no Spotify, no UPC) skip gap-fill entirely
 - `--force` clears all checked flags for re-querying
 - Discogs sell URLs verified against marketplace `num_for_sale` on every `--enrich` run
+
+## Enrichment Tiers
+
+| Tier | APIs | What you get |
+|------|------|-------------|
+| None | — | Complete website with Bandcamp links only |
+| Basic | Spotify | + Spotify, Apple Music, Deezer, YouTube Music, Amazon Music (via Songlink) |
+| Recommended | Spotify + Last.fm + Discogs + Tidal | + All streaming links, bios, tags, listener stats, physical formats |
+
+Songlink (YouTube Music, Amazon Music, SoundCloud, Pandora, Napster) runs automatically at all tiers when a Spotify URL is present — no API key needed.
