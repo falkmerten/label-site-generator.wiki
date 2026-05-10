@@ -10,8 +10,9 @@ Run `node generate.js --enrich`. The pipeline uses Spotify + Songlink + Last.fm 
 4. **Last.fm** — artist bios, listener stats, genre tags, similar artists (free, unlimited)
 5. **Gap-fill** — iTunes, Deezer, Tidal, MusicFetch called for links not yet resolved
 6. **Discogs** — physical formats, sell links, per-label URLs (only if "discogs" in stores config)
+7. **Bandsintown** (automatic, no key) — live events, tour dates, fan engagement CTAs
 
-Budget: ~3-5 Spotify calls per artist + 1 Last.fm call per artist. Songlink: 10 req/min (~18 min for 183 albums on first run). Discogs: 1-3 calls per album with physical releases.
+Budget: ~3-5 Spotify calls per artist + 1 Last.fm call per artist. Songlink: 10 req/min (~18 min for 183 albums on first run). Discogs: 1-3 calls per album with physical releases. Bandsintown: 1-2 calls per artist.
 
 ## No-Key Enrichment
 
@@ -41,6 +42,6 @@ Albums not found on external services are marked to avoid repeated API calls:
 |------|------|-------------|
 | None | — | Complete website with Bandcamp links only |
 | Basic | Spotify | + Spotify, Apple Music, Deezer, YouTube Music, Amazon Music (via Songlink) |
-| Recommended | Spotify + Last.fm + Discogs + Tidal | + All streaming links, bios, tags, listener stats, physical formats |
+| Recommended | Spotify + Last.fm + Discogs + Tidal | + All streaming links, bios, tags, listener stats, physical formats, live events |
 
-Songlink (YouTube Music, Amazon Music, SoundCloud, Pandora, Napster) runs automatically at all tiers when a Spotify URL is present — no API key needed.
+Songlink (YouTube Music, Amazon Music, SoundCloud, Pandora, Napster) runs automatically at all tiers when a Spotify URL is present — no API key needed. Bandsintown events are fetched automatically when configured.

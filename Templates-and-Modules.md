@@ -70,8 +70,9 @@ Theme selection via `site.theme` in `config.json`. The `bandcamp` theme uses `st
 | `src/scraper.js` | Orchestrates Bandcamp scraping for the full roster |
 | `src/bandcamp.js` | Bandcamp HTML scraper |
 | `src/bandcampApi.js` | Bandcamp OAuth2 API client |
-| `src/enricher.js` | Enrichment pipeline orchestrator (Spotify/Last.fm/Discogs, or Soundcharts in Pro) |
-| `src/soundcharts.js` | Soundcharts API (Pro only — requires paid subscription) |
+| `src/enricher.js` | Enrichment pipeline orchestrator (Spotify/Last.fm/Discogs) |
+| `src/soundcharts.js` | Soundcharts API (Pro only — not available in GPL version) |
+| `src/lastfm.js` | Last.fm API: artist bios, listener stats, tags, similar artists |
 | `src/spotify.js` | Spotify Web API: album matching, UPC extraction |
 | `src/discogs.js` | Discogs API: physical formats, labels, sell links |
 | `src/itunes.js` | iTunes/Apple Music API (gap-fill) |
@@ -80,6 +81,7 @@ Theme selection via `site.theme` in `config.json`. The `bandcamp` theme uses `st
 | `src/musicfetch.js` | MusicFetch via RapidAPI (gap-fill for Amazon, Beatport, SoundCloud) |
 | `src/youtube.js` | YouTube Data API v3 (video sync) |
 | `src/bandsintown.js` | Bandsintown API: artist info, events, fan engagement |
+| `src/sync.js` | Workspace sync (S3 upload/download via --sync-up/--sync-down) |
 | `src/merger.js` | Merges cache data with content overrides |
 | `src/renderer.js` | Renders HTML pages via Nunjucks (mode-based template resolution) |
 | `src/themeResolver.js` | Theme CSS resolution and color override generation |

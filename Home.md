@@ -2,7 +2,6 @@
 
 Generates a complete static website for a Bandcamp music label or artist. One env var, one command — the generator detects your setup, scrapes data, enriches with streaming links, and renders a branded HTML site.
 
-**Live example:** [aenaos-records.com](https://aenaos-records.com)
 **Project page:** [lsg.aenaos-records.com](https://lsg.aenaos-records.com)
 
 ## Features
@@ -20,7 +19,8 @@ Generates a complete static website for a Bandcamp music label or artist. One en
 - Upcoming releases with "Coming Soon" badges (three-tier: announce, preview, full)
 - News section from Markdown/Word files or Ghost CMS, with RSS feed and auto newsletter campaigns
 - Newsletter integration with Sendy, Listmonk, and Keila (signup forms, campaign drafts)
-- Bandsintown fan engagement (events, follow, email signup)
+- Bandsintown fan engagement (events, follow, email signup — no API key needed)
+- Workspace sync via S3 (`--sync-up` / `--sync-down` for backup and multi-machine workflows)
 - Dynamic static pages from `content/pages/`
 - Custom CSS override or full theme customization via `content/global/`
 
@@ -29,7 +29,7 @@ Generates a complete static website for a Bandcamp music label or artist. One en
 - [[Getting Started]] — Requirements, setup, first run
 - [[Configuration]] — All `.env` variables explained
 - [[Workflow]] — Day-to-day usage, new releases, re-scraping
-- [[Enrichment Pipeline]] — Default mode (Spotify + Last.fm + Discogs), Soundcharts mode (Pro only)
+- [[Enrichment Pipeline]] — Default mode (Spotify + Last.fm + Discogs + Bandsintown)
 - [[Content Directory]] — Bios, photos, videos, stores, tour dates, news, pages
 - [[Utility Scripts]] — Label copy export, SEO check, newsletter migration
 - [[CSV Import]] — Bandcamp digital catalog import

@@ -4,7 +4,7 @@
 
 | Version | Supported          |
 |---------|--------------------|
-| 5.0.x   | ✅ Active support (current) |
+| 5.x     | ✅ Active support (current) |
 | 4.x     | ⚠️ Security fixes only |
 | 3.x     | ❌ No longer supported |
 | 2.x     | ❌ No longer supported |
@@ -50,7 +50,7 @@ This policy covers the Label Site Generator codebase, including:
 
 Out of scope:
 
-- Third-party APIs (Bandcamp, Spotify, Soundcharts, Discogs, etc.)
+- Third-party APIs (Bandcamp, Spotify, Last.fm, Discogs, etc.)
 - Self-hosted newsletter systems (Sendy, Listmonk, Keila) — report to their respective maintainers
 - Infrastructure configuration (AWS, Nginx) — these are user-managed
 

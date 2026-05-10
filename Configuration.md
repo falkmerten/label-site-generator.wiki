@@ -172,10 +172,6 @@ SPOTIFY_CLIENT_SECRET=
 # Optional: Last.fm (recommended free enrichment)
 LASTFM_API_KEY=
 
-# Optional: Soundcharts (Pro only — requires paid subscription)
-SOUNDCHARTS_APP_ID=
-SOUNDCHARTS_API_KEY=
-
 # Optional: Discogs
 DISCOGS_TOKEN=
 
@@ -190,6 +186,9 @@ YOUTUBE_API_KEY=
 AWS_S3_BUCKET=
 AWS_S3_REGION=
 AWS_CLOUDFRONT_DISTRIBUTION_ID=
+
+# Optional: Workspace sync (backup, multi-machine)
+STORAGE_S3_BUCKET=
 
 # Optional: Ghost CMS
 GHOST_URL=

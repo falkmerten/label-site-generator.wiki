@@ -16,7 +16,7 @@ Use `--yes` to skip prompts (non-interactive mode).
 node generate.js --enrich
 ```
 
-Adds Spotify, Apple Music, Deezer links. Incremental — only fetches what's missing. Safe to re-run.
+Adds Spotify, Apple Music, Deezer, YouTube Music, Amazon Music links. Fetches artist bios and tags from Last.fm. Incremental — only fetches what's missing. Safe to re-run.
 
 ## Re-scrape a Single Artist
 
@@ -55,6 +55,17 @@ node generate.js --deploy
 
 Generates the site, syncs to S3, invalidates CloudFront.
 
+## Workspace Sync
+
+Sync your workspace data (cache, content, config) to S3 for backup or multi-machine workflows:
+
+```bash
+node generate.js --sync-up      # Upload workspace to S3
+node generate.js --sync-down    # Download workspace from S3
+```
+
+Requires `STORAGE_S3_BUCKET` in `.env`. This is separate from the deployment bucket (`AWS_S3_BUCKET`).
+
 ## Migrate from v4
 
 ```bash
@@ -68,10 +79,13 @@ Converts legacy config files (`artists.json`, `extra-artists.txt`, `youtube.json
 | Flag | Description |
 |---|---|
 | `--scrape` | Re-scrape from Bandcamp |
-| `--enrich` | Run enrichment pipeline |
+| `--enrich` | Run enrichment pipeline (Spotify + Last.fm + Discogs) |
+| `--enrich-lastfm` | Run only Last.fm enrichment (bios, tags, listeners, similar) |
 | `--force` | Re-enrich already-enriched albums (with `--enrich`) |
 | `--artist "Name"` | Filter to one artist |
 | `--deploy` | Generate + sync to S3 + CloudFront invalidation |
+| `--sync-up` | Upload workspace (cache, content, config) to S3 |
+| `--sync-down` | Download workspace from S3 |
 | `--migrate` | Convert v4 config to v5 format |
 | `--sync-youtube` | Sync YouTube videos |
 | `--cleanup` | Report data quality issues |

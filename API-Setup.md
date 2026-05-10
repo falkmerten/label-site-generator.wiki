@@ -63,18 +63,23 @@ No rate limit concerns for typical label usage. Last.fm allows up to 5 requests/
 
 Replaces Spotify/iTunes/Deezer/Tidal as the primary enrichment source. Provides all streaming links, social media links, album metadata (UPC, label, distributor, copyright), and upcoming events in fewer API calls.
 
-> **⚠️ Not available in the free/GPL version (label-site-generator).** Soundcharts requires a paid subscription for ongoing use. The free version uses Spotify + Discogs + Last.fm instead. See [lsg-pro](https://github.com/Aenaos-Records/lsg-pro) for the Pro version with Soundcharts support.
+> **⚠️ Not available in the free/GPL version (label-site-generator).** Soundcharts requires a paid subscription for ongoing use. The free version uses Spotify + Last.fm + Discogs instead, which covers streaming links, artist bios, tags, listener stats, and physical release data at zero cost. See [lsg-pro](https://github.com/Aenaos-Records/lsg-pro) for the Pro version with Soundcharts support.
 
-1. Go to [developers.soundcharts.com](https://developers.soundcharts.com)
-2. Sign up for a paid plan (one-time trial: 1,000 credits total, no reset — not sufficient for ongoing use)
-3. Copy your **App ID** and **API Key** from the dashboard
-4. Add to `.env`:
-   ```
-   SOUNDCHARTS_APP_ID=your_app_id
-   SOUNDCHARTS_API_KEY=your_api_key
-   ```
+---
 
-Budget: ~434 API calls for an initial full run (18 artists, 181 albums). Incremental runs only process new/changed albums.
+## Bandsintown (live events — automatic)
+
+Fetches artist events and tour dates from Bandsintown. No API key required — the generator queries the public Bandsintown API automatically during `--enrich` for artists that have a `bandsintown.json` config file.
+
+Create `content/{artist-slug}/bandsintown.json`:
+
+```json
+{
+  "artist_name": "Artist Name"
+}
+```
+
+Events are merged with local `tourdates.json` entries (deduplicated by date + city). Fan engagement CTAs (Follow, RSVP, Notify Me) are shown on artist pages when events are available.
 
 ---
 
@@ -201,6 +206,23 @@ Used by `--deploy` to sync the generated site to S3 and invalidate CloudFront.
    AWS_S3_REGION=eu-central-1
    AWS_CLOUDFRONT_DISTRIBUTION_ID=EXXXXXXXXX
    ```
+
+---
+
+## Workspace Sync (S3)
+
+Sync your workspace data (cache, content, config) to S3 for backup or multi-machine workflows.
+
+```
+STORAGE_S3_BUCKET=your-storage-bucket
+```
+
+```bash
+node generate.js --sync-up      # Upload workspace to S3
+node generate.js --sync-down    # Download workspace from S3
+```
+
+Uses a separate bucket from deployment (`AWS_S3_BUCKET` is for the website, `STORAGE_S3_BUCKET` is for data sync). AWS CLI must be configured with appropriate credentials.
 
 ---
 
