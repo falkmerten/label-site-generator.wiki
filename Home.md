@@ -1,19 +1,24 @@
 # Label Site Generator
 
-Generates a complete static website for a Bandcamp music label or artist. One env var, one command — the generator detects your setup, scrapes data, enriches with streaming links, and renders a branded HTML site.
+**v5.2.2** — Generates a complete static website for a Bandcamp music label or artist. One env var, one command — the generator detects your setup, scrapes data, enriches with streaming links, and renders a branded HTML site.
 
 **Project page:** [lsg.aenaos-records.com](https://lsg.aenaos-records.com)
+
+> **Maintenance mode**: v5.2.2 is the final feature release of the GPL edition. This project continues to receive bugfixes and security patches. New features are developed in a commercial version — see the project page for details.
 
 ## Features
 
 - **One-command onboarding**: `BANDCAMP_URL` + `node generate.js` — interactive setup, auto-detection, config generation
+- **Multiple data sources**: Bandcamp (default), Internet Archive (CC-licensed catalogs)
 - **Three site scenarios**: Label with label account, label with artist account (regrouping), single band
 - **Auto-detection**: Account type, site mode, connected accounts — with override option
 - **Built-in theme system**: standard (light), dark, and bandcamp (auto-colors from your Bandcamp page)
-- **Unified config**: `content/config.json` as single source of truth (replaces multiple legacy files)
+- **Unified config**: `content/config.json` as single source of truth (direct read, no process.env propagation)
+- Odesli/Songlink gap-fill — YouTube Music, Amazon Music, SoundCloud, Pandora, Napster (automatic, no key)
 - Last.fm enrichment — artist bios, listener stats, genre tags, similar artists (free, unlimited)
 - Lightweight Spotify enrichment — streaming links only, no metadata overhead
 - Physical release data via Discogs API — gated on stores config, only when needed
+- Internet Archive integration — primary, secondary, or archive mode for CC-licensed catalogs
 - Bandcamp CSV import for reliable UPC/ISRC data (matched by album ID)
 - Content overrides: artist bios, photos, gallery images, album artwork, videos, reviews
 - Upcoming releases with "Coming Soon" badges (three-tier: announce, preview, full)

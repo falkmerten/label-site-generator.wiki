@@ -4,8 +4,9 @@
 
 | Version | Supported          |
 |---------|--------------------|
-| 5.x     | ✅ Active support (current) |
-| 4.x     | ⚠️ Security fixes only |
+| 5.2.2   | ✅ Current release (final GPL feature release, bugfixes only) |
+| 5.x     | ✅ Security fixes |
+| 4.x     | ❌ No longer supported |
 | 3.x     | ❌ No longer supported |
 | 2.x     | ❌ No longer supported |
 
