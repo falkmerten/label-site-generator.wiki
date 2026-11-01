@@ -1,10 +1,10 @@
 # Label Site Generator
 
-**v5.2.5** — Generates a complete static website for a Bandcamp music label or artist. One env var, one command — the generator detects your setup, scrapes data, enriches with streaming links, and renders a branded HTML site.
+**v5.2.6** — Generates a complete static website for a Bandcamp music label or artist. One env var, one command — the generator detects your setup, scrapes data, enriches with streaming links, and renders a branded HTML site.
 
 **Project page:** [lsg.aenaos-records.com](https://lsg.aenaos-records.com)
 
-> **Maintenance mode**: Label Site Generator stays on version 5. It receives bugfixes and security fixes only — no new features.
+> **Maintenance mode**: Label Site Generator stays on version 5. It receives bugfixes and security fixes only — no new features. Security fixes are provided until **31 December 2027**.
 
 ## Features
 

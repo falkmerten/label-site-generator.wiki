@@ -2,9 +2,11 @@
 
 ## Supported Versions
 
+Label Site Generator v5 is in maintenance mode. **Security fixes are provided until 31 December 2027.** After that date, v5 receives no further updates.
+
 | Version | Supported          |
 |---------|--------------------|
-| 5.2.x   | ✅ Current release (bugfixes and security fixes) |
+| 5.2.x (latest) | ✅ Bugfixes and security fixes until 31 December 2027 |
 | < 5.2   | ❌ Please upgrade to the latest 5.2.x |
 | 4.x     | ❌ No longer supported |
 | 3.x     | ❌ No longer supported |
@@ -62,6 +64,8 @@ The project implements the following security practices:
 - **HTML sanitization**: All user-generated content (Markdown, news articles, Ghost CMS posts) is sanitized via DOMPurify before rendering
 - **Credential isolation**: All API keys and secrets are stored in `.env` (gitignored), never committed
 - **Input validation**: Artist/album names normalized via NFD decomposition; slug generation strips non-alphanumeric characters
+- **No secrets in page HTML**: API keys stay server-side. Since v5.2.6 the Sendy admin API key is no longer included in the signup form (earlier versions published it — generate a new Sendy API key if you used Sendy before v5.2.6)
+- **No subscriber enumeration**: the signup form gives the same reply whether or not an address is already subscribed
 - **Newsletter anti-spam**: Triple protection — display:none honeypot field + off-screen honeypot field + JavaScript timing check (3s minimum)
 - **Code scanning**: CodeQL analysis runs on every push and pull request to `master`, and weekly
 - **Dependencies**: `npm audit` findings are fixed in patch releases

@@ -262,6 +262,10 @@ Self-hosted email marketing for subscribe forms and auto-campaign drafts.
    NEWSLETTER_DOUBLE_OPTIN=true
    ```
 
+The signup form only needs the action URL and the list ID. `NEWSLETTER_API_TOKEN` (your Sendy admin API key) is only needed for `--create-campaigns` / auto-campaign drafts and is used server-side only — it is never written into your site's HTML.
+
+> **⚠️ Versions before v5.2.6** included the Sendy API key in the public signup form. If you used Sendy with an earlier version, generate a new API key in Sendy (Settings), update `.env`, and rebuild and deploy your site.
+
 **CORS requirement**: Your Sendy server must send `Access-Control-Allow-Origin` headers for your site domain.
 
 ---
