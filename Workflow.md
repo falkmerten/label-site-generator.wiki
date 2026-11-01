@@ -116,7 +116,7 @@ Converts legacy config files (`artists.json`, `extra-artists.txt`, `youtube.json
 | `--sync-youtube` | Search YouTube and create `videos.json` files |
 | `--resolve-youtube` | Resolve @handle entries in `youtube.json` |
 | `--sync-elasticstage` | Sync ElasticStage release links |
-| `--create-campaigns` | Create newsletter campaign drafts for news articles |
+| `--create-campaigns` | Create newsletter campaign drafts for new news articles (runs even when `autoCampaign` is off) |
 | `--analyze-csv` / `--fill-gaps` / `--import-csv` | Bandcamp CSV tools, see [[CSV Import]] |
 | `--sync-up` / `--sync-down` | Workspace sync |
 | `--migrate` | Convert v4 config to v5 format |

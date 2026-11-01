@@ -157,7 +157,7 @@ Default: `["bandcamp"]`. Discogs enrichment only runs if "discogs" is in this ar
 | `formId` | Keila form ID |
 | `listId` | Mailing list ID (Sendy: encrypted list ID, Listmonk: list UUID) |
 | `doubleOptin` | `true`/`false` |
-| `autoCampaign` | `true` to create campaign drafts for new news articles on every build |
+| `autoCampaign` | `true` to create campaign drafts for new news articles on every build. `--create-campaigns` creates them on demand regardless |
 | `fromName`, `fromEmail`, `replyTo` | Campaign sender details |
 | `brandId` | Sendy brand ID |
 
