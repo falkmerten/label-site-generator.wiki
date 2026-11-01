@@ -7,7 +7,7 @@ Import metadata from a Bandcamp digital catalog CSV export to fill UPC and ISRC 
 1. In your Bandcamp backend, go to **Tools → Digital Catalog Report → Export**
 2. Place the downloaded CSV file in `private/imports/`
 
-The generator auto-detects `*_digital.csv` files during first run and prompts you.
+On the first run, the generator asks you to export the CSV if none is found. On every build it picks up the newest `*_digital.csv` in `private/imports/` and fills missing UPCs and catalog numbers (matched by Bandcamp album ID). The modes below cover more fields (ISRC, release date, Bandcamp ID).
 
 ## Modes
 
@@ -34,7 +34,9 @@ node generate.js --import-csv import/digital-catalog.csv --roster-source cache
 node generate.js --import-csv import/digital-catalog.csv --roster-source api
 ```
 
-Bootstraps a new cache entirely from CSV.
+Bootstraps a new cache entirely from CSV, keeping only artists in the active roster (`cache`: artists in the current cache, `api`: Bandcamp API roster).
+
+`--fill-gaps` and `--import-csv` back up the cache first (`--rollback` restores it).
 
 ## Flags
 

@@ -21,14 +21,16 @@ node generate.js
 
 The interactive onboarding will guide you through setup:
 
-1. **Choose your data source**: Bandcamp, Internet Archive, or Spotify
-2. Detect your account type (label or single account)
-3. Ask about a Bandcamp CSV export (optional, for UPC/ISRC data)
-4. Prompt for extra artist URLs (if applicable)
-5. Let you choose a theme and template
-6. Scrape all artists and albums
+1. **Choose your data source** (only if `BANDCAMP_URL` is not set): Bandcamp or Internet Archive. Spotify is listed but not implemented yet.
+2. Ask about a Bandcamp CSV export (optional, for UPC/ISRC data)
+3. Prompt for extra artist URLs (optional)
+4. Detect your account type (label or single account) and show a summary — confirm with `Y`, or `edit` to switch between label and artist mode
+5. Scrape all artists and albums
+6. Let you choose a theme (standard, dark, bandcamp)
 7. Generate `content/config.json` (your site configuration)
 8. Render the website to `dist/`
+
+Use `--yes` to accept all defaults, or `--theme <name>` to skip only the theme prompt.
 
 Open `dist/index.html` to preview your site.
 
@@ -49,11 +51,23 @@ Or just run `node generate.js` and paste your URL when prompted.
 For netlabels and CC-licensed catalogs. No `.env` needed — the onboarding asks for your collection identifier. No API credentials required.
 
 Three modes available:
-- **primary** — IA as sole data source (no Bandcamp needed)
-- **secondary** — merge IA releases with Bandcamp catalog
+- **primary** — IA as sole data source (no Bandcamp needed). Chosen in onboarding; sets `source.primary: "archive.org"` and `source.collection`.
+- **secondary** — merge IA releases with your Bandcamp catalog
 - **archive** — fill gaps only (releases not on Bandcamp)
 
-Set `source.ccOnly: true` in config.json to skip non-Creative Commons releases.
+For secondary/archive, keep `source.primary: "bandcamp"` and add to `config.json`:
+
+```json
+"source": {
+  "primary": "bandcamp",
+  "collection": "your-collection-id",
+  "archiveMode": "secondary"
+}
+```
+
+`archiveMode` defaults to `secondary`. The collection is merged on every `--scrape`.
+
+Set `source.ccOnly: true` in config.json to skip non-Creative Commons releases. IA onboarding offers a custom template folder as theme option 3 (see [[Template Blueprint]]).
 
 ## Optional: Bandcamp API Credentials
 
@@ -75,7 +89,7 @@ For reliable UPC/ISRC data without API calls:
 2. Download the Digital Catalog Report CSV
 3. Place it in `private/imports/`
 
-The generator auto-detects `*_digital.csv` files and matches them by Bandcamp album ID.
+The generator picks up the newest `*_digital.csv` file on every build and fills missing UPCs and catalog numbers, matched by Bandcamp album ID. For ISRCs and more fields, see [[CSV Import]].
 
 ## Adding Streaming Links
 
@@ -92,7 +106,7 @@ Then run:
 node generate.js --enrich
 ```
 
-This adds Spotify, Apple Music, Deezer, YouTube Music, and Amazon Music links to your albums. Songlink/Odesli runs automatically (no key needed) to fill additional platforms. For artist bios, tags, and listener stats, add `LASTFM_API_KEY` — see [[API Setup]].
+This adds Spotify, Apple Music, Deezer, YouTube Music, and Amazon Music links to your albums (Tidal needs its own credentials). Songlink/Odesli runs automatically (no key needed) to fill additional platforms. For artist bios, tags, and listener stats, add `LASTFM_API_KEY` — see [[API Setup]].
 
 ## Non-Interactive Mode
 

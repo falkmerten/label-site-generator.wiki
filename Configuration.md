@@ -65,6 +65,8 @@ The `.env` file is only for API credentials and deployment secrets.
 | `template` | Custom template name (for artist-specific designs) |
 | `labelFilter` | Array of label names shown on homepage/releases page |
 | `labelAliases` | Array of alternative label names for enrichment matching |
+| `tagline` | Short tagline shown on the homepage (label mode) |
+| `otherLabelContent` | `true` to show co-release labels from Discogs next to the label name on album pages |
 | `social` | Object with footer social links (see below) |
 
 ### site.social
@@ -85,19 +87,23 @@ Social links shown as icons in the site footer:
 }
 ```
 
-Set to `null` or omit to hide a link.
+Set to `null` or omit to hide a link. If `bandcamp` is not set, the footer uses `BANDCAMP_URL` from `.env`.
 
 ## source
 
-Written once during first run. Documents how the site was detected:
+Written during first run. Documents how the site was detected and which data sources are used:
 
 | Field | Values | Description |
 |-------|--------|-------------|
-| `primary` | `bandcamp`, `spotify`, `archive` | Primary data source |
-| `url` | URL | Source URL used for scraping |
+| `primary` | `bandcamp`, `archive.org` | Primary data source |
+| `url` | URL | Bandcamp URL used for scraping |
 | `accountType` | `label`, `artist` | Detected Bandcamp account type |
 | `detection` | `api_member_bands`, `html_artists_page`, `html_regrouping` | Detection method |
 | `confidence` | `high`, `medium`, `low` | Detection confidence |
+| `collection` | collection ID | Internet Archive collection |
+| `archiveMode` | `secondary` (default), `archive` | How an IA collection is combined with Bandcamp: merge, or fill gaps only. Not used when `primary` is `archive.org` |
+| `ccOnly` | `true`, `false` | Only include Creative Commons licensed IA releases |
+| `enrichment` | array | Enrichment services to run — see [[Enrichment Pipeline]] |
 
 ## artists
 
@@ -149,7 +155,23 @@ Default: `["bandcamp"]`. Discogs enrichment only runs if "discogs" is in this ar
 | `provider` | `sendy`, `listmonk`, or `keila` |
 | `actionUrl` | Newsletter installation URL |
 | `formId` | Keila form ID |
-| `listId` | Mailing list ID |
+| `listId` | Mailing list ID (Sendy: encrypted list ID, Listmonk: list UUID) |
+| `doubleOptin` | `true`/`false` |
+| `autoCampaign` | `true` to create campaign drafts for new news articles on every build |
+| `fromName`, `fromEmail`, `replyTo` | Campaign sender details |
+| `brandId` | Sendy brand ID |
+
+API secrets (`NEWSLETTER_API_TOKEN`, `NEWSLETTER_API_USER`, `NEWSLETTER_KEILA_SENDER_ID`) stay in `.env`. See [[API Setup]].
+
+## sync
+
+Optional workspace sync backend (takes priority over `SYNC_*` env vars):
+
+```json
+"sync": { "backend": "s3", "bucket": "my-workspace-bucket", "prefix": "", "region": "eu-central-1" }
+```
+
+or `{ "backend": "local", "dir": "D:/lsg-sync" }`. See [[Deployment]].
 
 ---
 
@@ -158,7 +180,7 @@ Default: `["bandcamp"]`. Discogs enrichment only runs if "discogs" is in this ar
 The `.env` file contains only API credentials and deployment secrets:
 
 ```env
-# Required for first run (generates config.json, then no longer needed)
+# Required for first run and for every --scrape
 BANDCAMP_URL=https://your-label.bandcamp.com/
 
 # Optional: Bandcamp API
@@ -179,25 +201,44 @@ DISCOGS_TOKEN=
 TIDAL_CLIENT_ID=
 TIDAL_CLIENT_SECRET=
 
-# Optional: YouTube
+# Optional: YouTube (--sync-youtube, --resolve-youtube)
 YOUTUBE_API_KEY=
+
+# Optional: MusicFetch via RapidAPI (extra link gap-fill during --enrich)
+MUSICFETCH_RAPIDAPI_KEY=
+
+# Optional: ElasticStage (--sync-elasticstage)
+ELASTICSTAGE_LABEL_URL=
 
 # Optional: Deployment
 AWS_S3_BUCKET=
 AWS_S3_REGION=
 AWS_CLOUDFRONT_DISTRIBUTION_ID=
 
-# Optional: Workspace sync (backup, multi-machine)
-STORAGE_S3_BUCKET=
+# Optional: Workspace sync (backup, multi-machine) — or "sync" in config.json
+SYNC_BUCKET=
+SYNC_PREFIX=
+SYNC_REGION=
+SYNC_DIR=
 
 # Optional: Ghost CMS
 GHOST_URL=
 GHOST_CONTENT_API_KEY=
 
-# Optional: Newsletter
+# Optional: Newsletter (provider settings live in config.json)
 NEWSLETTER_API_TOKEN=
-NEWSLETTER_AUTO_CAMPAIGN=true
+NEWSLETTER_API_USER=
+NEWSLETTER_KEILA_SENDER_ID=
+
+# Optional: Imprint / footer details (not yet in config.json)
+SITE_EMAIL=
+SITE_ADDRESS=
+SITE_VAT_ID=
 ```
+
+### Legacy env fallbacks
+
+`config.json` always wins. For older setups, some v4 env vars are still read when the matching `config.json` value is missing: `SITE_NAME`/`LABEL_NAME`, `SITE_URL`, `SITE_THEME`, `SITE_TEMPLATE`, `SITE_TAGLINE`, `NEWSLETTER_*`, `LABEL_*_URL` (footer social links), `LABEL_ALIASES`, `PHYSICAL_STORES`, `OTHER_LABEL_CONTENT`. Prefer `config.json` for new setups.
 
 ## Theme Overrides (env)
 

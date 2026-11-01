@@ -38,7 +38,7 @@ Used for album catalog matching (title-based matching of Bandcamp albums to Spot
    SPOTIFY_CLIENT_SECRET=your_client_secret
    ```
 
-Rate limits: Development Mode apps have a rolling 30-second window. The generator uses 200ms delays between requests.
+Rate limits: Development Mode apps have a rolling 30-second window. The generator waits 600ms between requests (1s for pagination and UPC lookups) and stops Spotify enrichment gracefully on long rate limits.
 
 ---
 
@@ -59,25 +59,20 @@ No rate limit concerns for typical label usage. Last.fm allows up to 5 requests/
 
 ---
 
-## Soundcharts (Pro only — paid subscription required)
-
-Replaces Spotify/iTunes/Deezer/Tidal as the primary enrichment source. Provides all streaming links, social media links, album metadata (UPC, label, distributor, copyright), and upcoming events in fewer API calls.
-
-> **⚠️ Not available in the free/GPL version (label-site-generator).** Soundcharts requires a paid subscription for ongoing use. The free version uses Spotify + Last.fm + Discogs instead, which covers streaming links, artist bios, tags, listener stats, and physical release data at zero cost. See [lsg-pro](https://github.com/Aenaos-Records/lsg-pro) for the Pro version with Soundcharts support.
-
----
-
 ## Bandsintown (live events — automatic)
 
-Fetches artist events and tour dates from Bandsintown. No API key required — the generator queries the public Bandsintown API automatically during `--enrich` for artists that have a `bandsintown.json` config file.
+Fetches artist events and tour dates from the public Bandsintown API. No registration needed — events are fetched on every build for artists that have a `bandsintown.json` config file.
 
 Create `content/{artist-slug}/bandsintown.json`:
 
 ```json
 {
+  "app_id": "your-site-name",
   "artist_name": "Artist Name"
 }
 ```
+
+Both fields are required (the file is skipped otherwise). `app_id` identifies your site to Bandsintown — use your site or label name.
 
 Events are merged with local `tourdates.json` entries (deduplicated by date + city). Fan engagement CTAs (Follow, RSVP, Notify Me) are shown on artist pages when events are available.
 
@@ -209,20 +204,26 @@ Used by `--deploy` to sync the generated site to S3 and invalidate CloudFront.
 
 ---
 
-## Workspace Sync (S3)
+## Workspace Sync (S3 or local folder)
 
-Sync your workspace data (cache, content, config) to S3 for backup or multi-machine workflows.
+Sync your workspace data (cache, content, config) for backup or multi-machine workflows.
 
 ```
-STORAGE_S3_BUCKET=your-storage-bucket
+SYNC_BUCKET=your-storage-bucket   # S3 backend
+SYNC_PREFIX=                      # optional key prefix
+SYNC_REGION=                      # optional, defaults to AWS_S3_REGION
+# or
+SYNC_DIR=D:/lsg-sync              # local/network folder backend
 ```
+
+You can also configure a `sync` section in `config.json` (see [[Configuration]]).
 
 ```bash
 node generate.js --sync-up      # Upload workspace to S3
 node generate.js --sync-down    # Download workspace from S3
 ```
 
-Uses a separate bucket from deployment (`AWS_S3_BUCKET` is for the website, `STORAGE_S3_BUCKET` is for data sync). AWS CLI must be configured with appropriate credentials.
+Use a separate bucket from deployment (`AWS_S3_BUCKET` is for the website, `SYNC_BUCKET` is for data sync). The S3 backend uses the AWS CLI credentials.
 
 ---
 
@@ -236,6 +237,12 @@ Used by `--sync-elasticstage` to sync on-demand vinyl/CD release links.
    ```
    ELASTICSTAGE_LABEL_URL=https://elasticstage.com/your-label
    ```
+
+---
+
+## Newsletter providers
+
+Provider settings belong in `config.json` → `newsletter` (`provider`, `actionUrl`, `listId`, `formId`, `doubleOptin`, …, see [[Configuration]]). Only API secrets go in `.env`. The `NEWSLETTER_*` env vars below still work as a fallback.
 
 ---
 

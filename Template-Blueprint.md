@@ -18,6 +18,13 @@ Set the theme via `site.theme` in `content/config.json`. The `bandcamp` theme us
 
 Place a custom `style.css` in `content/global/style.css` — it replaces the theme CSS entirely. This takes absolute precedence over the theme system.
 
+## Custom Template Folder
+
+For your own templates, create a folder in `templates/` (e.g. `templates/my-label/`) and set `"template": "my-label"` under `site` in `config.json`.
+
+- Templates are looked up in your folder first, then in the mode folder (`label/` or `artist/`), then in `shared/`. Override only the files you need, e.g. just `base.njk` or `album.njk`.
+- A `style.css` in your template folder replaces the theme CSS (unless `content/global/style.css` exists).
+
 ## Template Directory Structure
 
 ```
@@ -46,7 +53,6 @@ templates/
     streaming-links.njk
     physical-release.njk
     newsletter-form.njk
-    meta-tags.njk
     nav-mobile.njk
   themes/             # CSS theme files
     standard.css
@@ -57,7 +63,7 @@ content/global/
   style.css           # Custom CSS (replaces theme entirely)
 ```
 
-The renderer loads templates from the active mode directory (`label/` or `artist/`) and the `shared/` directory. Partials in `shared/` can be included from any mode template.
+The renderer loads templates from the custom template folder (if set), the active mode directory (`label/` or `artist/`) and the `shared/` directory. Partials in `shared/` can be included from any mode template. SEO meta tags, Open Graph and JSON-LD live in each mode's `base.njk` as blocks (below).
 
 ## Template Blocks (base.njk)
 
@@ -86,8 +92,8 @@ These are available in every template:
 | `labelEmail` | string | `SITE_EMAIL` |
 | `labelAddress` | string | `SITE_ADDRESS` |
 | `labelVatId` | string | `SITE_VAT_ID` |
-| `siteTagline` | string | `SITE_TAGLINE` |
-| `labelBandcampUrl` | string | `config.json source.url` |
+| `siteTagline` | string | `config.json site.tagline` (fallback `SITE_TAGLINE`) |
+| `labelBandcampUrl` | string | `BANDCAMP_URL` |
 | `currentYear` | number | Current year |
 
 ### Content Flags
@@ -98,14 +104,14 @@ These are available in every template:
 | `hasLogo` | boolean | `assets/logo-round.png` exists |
 | `hasNews` | boolean | News articles available |
 | `hasEvents` | boolean | Upcoming events available |
-| `showOtherLabels` | boolean | `config.json site.showOtherLabels` |
+| `showOtherLabels` | boolean | `config.json site.otherLabelContent` |
 
 ### Data Collections
 
 | Variable | Type | Description |
 |---|---|---|
 | `artists` | array | All artists (sorted A-Z, no Various Artists) |
-| `latestReleases` | array | Latest 12 releases for homepage |
+| `latestReleases` | array | Latest 16 releases for homepage |
 | `totalReleases` | number | Total release count |
 | `newsArticles` | array | Latest 10 news articles |
 | `totalNews` | number | Total news count |
@@ -119,7 +125,7 @@ These are available in every template:
 ### Social Object
 
 ```
-social.bandcamp
+social.bandcamp       # site.social.bandcamp, fallback BANDCAMP_URL
 social.spotify
 social.soundcloud
 social.youtube
@@ -127,7 +133,10 @@ social.instagram
 social.facebook
 social.tiktok
 social.twitter
+social.discogs
 ```
+
+All except `bandcamp` come from `site.social` in `config.json`.
 
 ### Newsletter Object
 
@@ -209,10 +218,13 @@ event.artistSlug      # Artist slug (homepage events)
 | `toWebp` | `{{ img \| toWebp }}` | .jpg/.png to .webp |
 | `toMobileWebp` | `{{ img \| toMobileWebp }}` | .jpg to -mobile.webp |
 | `urlencode` | `{{ str \| urlencode }}` | URL-encode |
-| `nl2br` | `{{ text \| nl2br }}` | Newlines to `<br>` |
 | `youtubeId` | `{{ url \| youtubeId }}` | Extract YouTube video ID |
 | `availableFormats` | `{{ album \| availableFormats }}` | "Vinyl, CD, Digital — Label" |
 | `storeUrl` | `{{ tpl \| storeUrl(artist, album) }}` | Replace {artist}/{album} |
+| `extraStoreSearchUrl` | `{{ store \| extraStoreSearchUrl(artist, album) }}` | Search URL for `content/stores.json` stores |
+| `dateFormat` | `{{ date \| dateFormat }}` | Alias of `formatDate` |
+| `localeNumber` | `{{ n \| localeNumber }}` | Number with thousands separators |
+| `formatCredits` | `{{ album.credits \| formatCredits }}` | Normalize credits text (slashes → dashes, whitespace) |
 
 ## CSS Variables (Theme System)
 

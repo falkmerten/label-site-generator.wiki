@@ -10,9 +10,10 @@ templates/
   artist/         # Artist mode (single band website)
   shared/         # Partials reused across both modes
   themes/         # CSS theme files
+  {custom}/       # Optional custom template folder (site.template)
 ```
 
-The renderer resolves templates from the active mode directory first, then falls back to `shared/` for partials.
+The renderer resolves templates from the custom template folder (if `site.template` is set), then the active mode directory, then `shared/`. See [[Template Blueprint]].
 
 ## Label Mode Templates (`templates/label/`)
 
@@ -49,7 +50,6 @@ The renderer resolves templates from the active mode directory first, then falls
 | `streaming-links.njk` | Streaming platform link list |
 | `physical-release.njk` | Physical formats + buy links section |
 | `newsletter-form.njk` | Newsletter signup form (all providers) |
-| `meta-tags.njk` | SEO meta tags, Open Graph, Twitter Card, JSON-LD |
 | `nav-mobile.njk` | Mobile hamburger navigation |
 
 ## Theme Files (`templates/themes/`)
@@ -66,22 +66,32 @@ Theme selection via `site.theme` in `config.json`. The `bandcamp` theme uses `st
 
 | Module | Description |
 |---|---|
-| `src/generator.js` | Top-level pipeline: cache → merge → render → assets → summary |
+| `generate.js` | CLI entry point: flags, deploy, command routing |
+| `src/cli.js` | v5 flag parsing (`--yes`, `--theme`, `--migrate`, service filters) |
+| `src/generator.js` | Top-level pipeline: onboarding → scrape/cache → merge → render → assets → summary |
+| `src/configLoader.js` | Loads `config.json` (with legacy fallbacks) |
+| `src/configGenerator.js` | Writes `config.json` on first run |
+| `src/configSchema.js` / `src/configValidator.js` | `config.json` schema and validation |
+| `src/migrator.js` | v4 → v5 config migration (`--migrate`) |
+| `src/archive.js` | Internet Archive source (primary / secondary / archive modes) |
 | `src/scraper.js` | Orchestrates Bandcamp scraping for the full roster |
 | `src/bandcamp.js` | Bandcamp HTML scraper |
 | `src/bandcampApi.js` | Bandcamp OAuth2 API client |
 | `src/enricher.js` | Enrichment pipeline orchestrator (Spotify/Last.fm/Discogs) |
-| `src/soundcharts.js` | Soundcharts API (Pro only — not available in GPL version) |
 | `src/lastfm.js` | Last.fm API: artist bios, listener stats, tags, similar artists |
 | `src/spotify.js` | Spotify Web API: album matching, UPC extraction |
 | `src/discogs.js` | Discogs API: physical formats, labels, sell links |
+| `src/songlink.js` | Songlink/Odesli lookup (no key) |
+| `src/youtubeMusic.js` | YouTube Music search fallback (no key) |
+| `src/rateLimiter.js` | Shared request throttling |
 | `src/itunes.js` | iTunes/Apple Music API (gap-fill) |
 | `src/deezer.js` | Deezer API (gap-fill) |
 | `src/tidal.js` | Tidal API (gap-fill) |
 | `src/musicfetch.js` | MusicFetch via RapidAPI (gap-fill for Amazon, Beatport, SoundCloud) |
 | `src/youtube.js` | YouTube Data API v3 (video sync) |
 | `src/bandsintown.js` | Bandsintown API: artist info, events, fan engagement |
-| `src/sync.js` | Workspace sync (S3 upload/download via --sync-up/--sync-down) |
+| `src/sync.js` | Workspace sync (S3 or local folder via --sync-up/--sync-down) |
+| `src/seoCheck.js` | SEO check of the built site (`--check-seo`, `--deploy`) |
 | `src/merger.js` | Merges cache data with content overrides |
 | `src/renderer.js` | Renders HTML pages via Nunjucks (mode-based template resolution) |
 | `src/themeResolver.js` | Theme CSS resolution and color override generation |
@@ -92,7 +102,7 @@ Theme selection via `site.theme` in `config.json`. The `bandcamp` theme uses `st
 | `src/news.js` | Local news article loader |
 | `src/ghost.js` | Ghost Content API client |
 | `src/newsletterCampaign.js` | Auto-creates campaign drafts (Sendy/Listmonk/Keila) |
-| `src/refreshArtist.js` | Single-artist re-scrape with enrichment preservation |
+| `src/refreshArtist.js` | Single-artist re-scrape; enrichment preservation for all re-scrapes |
 | `src/slugs.js` | Slug generation (NFD normalization for accented characters) |
 | `src/markdown.js` | Markdown rendering (marked) |
 | `src/importCsv.js` | Bandcamp CSV import and gap analysis |
@@ -100,7 +110,7 @@ Theme selection via `site.theme` in `config.json`. The `bandcamp` theme uses `st
 | `src/redirects.js` | Old URL redirect generation |
 | `src/downloadArtwork.js` | Batch artwork download from Bandcamp/Spotify |
 | `src/convertDocs.js` | Word document (.docx) to Markdown conversion |
-| `src/initArtists.js` | Auto-generate `content/artists.json` from cache |
+| `src/initArtists.js` | Legacy: generate v4 `content/artists.json` (`--init-artists`) |
 | `src/initContent.js` | Scaffold content folders for all artists |
 | `src/elasticstage.js` | ElasticStage on-demand vinyl/CD link sync |
 | `src/cleanup.js` | Data quality audit and orphan detection |

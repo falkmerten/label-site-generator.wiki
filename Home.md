@@ -1,10 +1,10 @@
 # Label Site Generator
 
-**v5.2.2** — Generates a complete static website for a Bandcamp music label or artist. One env var, one command — the generator detects your setup, scrapes data, enriches with streaming links, and renders a branded HTML site.
+**v5.2.4** — Generates a complete static website for a Bandcamp music label or artist. One env var, one command — the generator detects your setup, scrapes data, enriches with streaming links, and renders a branded HTML site.
 
 **Project page:** [lsg.aenaos-records.com](https://lsg.aenaos-records.com)
 
-> **Maintenance mode**: v5.2.2 is the final feature release of the GPL edition. This project continues to receive bugfixes and security patches. New features are developed in a commercial version — see the project page for details.
+> **Maintenance mode**: Label Site Generator stays on version 5. It receives bugfixes and security fixes only — no new features.
 
 ## Features
 
@@ -13,7 +13,7 @@
 - **Three site scenarios**: Label with label account, label with artist account (regrouping), single band
 - **Auto-detection**: Account type, site mode, connected accounts — with override option
 - **Built-in theme system**: standard (light), dark, and bandcamp (auto-colors from your Bandcamp page)
-- **Unified config**: `content/config.json` as single source of truth (direct read, no process.env propagation)
+- **Unified config**: `content/config.json` as single source of truth (`.env` for credentials)
 - Odesli/Songlink gap-fill — YouTube Music, Amazon Music, SoundCloud, Pandora, Napster (automatic, no key)
 - Last.fm enrichment — artist bios, listener stats, genre tags, similar artists (free, unlimited)
 - Lightweight Spotify enrichment — streaming links only, no metadata overhead
@@ -25,7 +25,8 @@
 - News section from Markdown/Word files or Ghost CMS, with RSS feed and auto newsletter campaigns
 - Newsletter integration with Sendy, Listmonk, and Keila (signup forms, campaign drafts)
 - Bandsintown fan engagement (events, follow, email signup — no API key needed)
-- Workspace sync via S3 (`--sync-up` / `--sync-down` for backup and multi-machine workflows)
+- Workspace sync via S3 or a local folder (`--sync-up` / `--sync-down` for backup and multi-machine workflows)
+- Re-scrapes keep enrichment data and page slugs; automatic cache backups with `--rollback`
 - Dynamic static pages from `content/pages/`
 - Custom CSS override or full theme customization via `content/global/`
 
@@ -36,7 +37,7 @@
 - [[Workflow]] — Day-to-day usage, new releases, re-scraping
 - [[Enrichment Pipeline]] — Default mode (Spotify + Last.fm + Discogs + Bandsintown)
 - [[Content Directory]] — Bios, photos, videos, stores, tour dates, news, pages
-- [[Utility Scripts]] — Label copy export, SEO check, newsletter migration
+- [[Utility Scripts]] — Maintainer scripts
 - [[CSV Import]] — Bandcamp digital catalog import
 
 - [[Deployment]] — S3 + CloudFront setup

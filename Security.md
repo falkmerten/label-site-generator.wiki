@@ -4,8 +4,8 @@
 
 | Version | Supported          |
 |---------|--------------------|
-| 5.2.2   | ✅ Current release (final GPL feature release, bugfixes only) |
-| 5.x     | ✅ Security fixes |
+| 5.2.x   | ✅ Current release (bugfixes and security fixes) |
+| < 5.2   | ❌ Please upgrade to the latest 5.2.x |
 | 4.x     | ❌ No longer supported |
 | 3.x     | ❌ No longer supported |
 | 2.x     | ❌ No longer supported |
@@ -63,5 +63,6 @@ The project implements the following security practices:
 - **Credential isolation**: All API keys and secrets are stored in `.env` (gitignored), never committed
 - **Input validation**: Artist/album names normalized via NFD decomposition; slug generation strips non-alphanumeric characters
 - **Newsletter anti-spam**: Triple protection — display:none honeypot field + off-screen honeypot field + JavaScript timing check (3s minimum)
-- **Dependency scanning**: CodeQL analysis runs on every push to `master`
+- **Code scanning**: CodeQL analysis runs on every push and pull request to `master`, and weekly
+- **Dependencies**: `npm audit` findings are fixed in patch releases
 - **No eval/exec**: No dynamic code execution from user input
