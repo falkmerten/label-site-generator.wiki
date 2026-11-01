@@ -103,7 +103,8 @@ Theme selection via `site.theme` in `config.json`. The `bandcamp` theme uses `st
 | `src/ghost.js` | Ghost Content API client |
 | `src/newsletterCampaign.js` | Auto-creates campaign drafts (Sendy/Listmonk/Keila) |
 | `src/refreshArtist.js` | Single-artist re-scrape; enrichment preservation for all re-scrapes |
-| `src/slugs.js` | Slug generation (NFD normalization for accented characters) |
+| `src/slugs.js` | Slug generation (NFD normalization); keeps established album slugs, resolves same-title collisions |
+| `src/releaseType.js` | Single / EP / album classification by track count and length (used for `-single` / `-ep` slug suffixes) |
 | `src/markdown.js` | Markdown rendering (marked) |
 | `src/importCsv.js` | Bandcamp CSV import and gap analysis |
 | `src/imageOptimizer.js` | Image resize + WebP conversion |

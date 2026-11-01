@@ -34,7 +34,11 @@ node generate.js --scrape                          # all artists
 node generate.js --scrape --artist "Artist Name"   # one artist (updates cache only, no build)
 ```
 
-Picks up new releases, description, credit and track changes. **Enrichment data is kept**: streaming links, UPCs, Discogs and Last.fm data, release dates set by enrichment, and established page slugs (so URLs don't change). The cache is backed up before every scrape.
+Picks up new releases, description, credit and track changes. **Enrichment data is kept**: streaming links, UPCs, Discogs and Last.fm data, release dates set by enrichment, and established page slugs. Albums are recognised by their Bandcamp release ID, so this works even if Bandcamp changed an album's URL or title. The cache is backed up before every scrape.
+
+### Page URLs
+
+Once an album has a page URL (slug), it keeps it — even if the title changes later. When several new releases share a title, the release with the most tracks gets the plain URL; the others get `-single` or `-ep` (by track count and length), or `-2` as a last resort.
 
 `--scrape` needs `BANDCAMP_URL` in `.env`.
 
