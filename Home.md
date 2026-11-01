@@ -37,7 +37,6 @@
 - [[Workflow]] — Day-to-day usage, new releases, re-scraping
 - [[Enrichment Pipeline]] — Default mode (Spotify + Last.fm + Discogs + Bandsintown)
 - [[Content Directory]] — Bios, photos, videos, stores, tour dates, news, pages
-- [[Utility Scripts]] — Maintainer scripts
 - [[CSV Import]] — Bandcamp digital catalog import
 
 - [[Deployment]] — S3 + CloudFront setup
